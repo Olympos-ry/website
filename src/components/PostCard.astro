@@ -1,0 +1,29 @@
+---
+interface Props {
+	href: string;
+	image?: string;
+	imageAlt?: string;
+	date: string;
+	title: string;
+	excerpt: string;
+}
+
+const { href, image, imageAlt, date, title, excerpt } = Astro.props;
+---
+
+<article class="post-card">
+	{
+		image && (
+			<a href={href} class="post-card-image-link" aria-hidden="true" tabindex="-1">
+				<img src={image} alt={imageAlt ?? ''} />
+			</a>
+		)
+	}
+	<div class="body">
+		<div class="meta">{date}</div>
+		<h3>
+			<a href={href}>{title}</a>
+		</h3>
+		<p>{excerpt}</p>
+	</div>
+</article>

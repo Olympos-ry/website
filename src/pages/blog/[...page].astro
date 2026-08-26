@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+export async function getStaticPaths({ paginate }) {
+	const posts = (await getCollection('blog')).sort(
+		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+	);
+	return paginate(posts, { pageSize: 10 });
+}
+
+const { page } = Astro.props;
+
+const dateFmt = new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<PublicLayout title="Uutiset" description="Olympos ry:n uutiset ja kuulumiset.">
+	<div class="container">
+		<div class="post-header">
+			<h1>Uutiset</h1>
+			<p class="lead" style="color: var(--muted); max-width: 60ch;">
+				Kaikki Olympos ry:n uutiset yhdessä paikassa.
+			</p>
+		</div>
+	</div>
+
+	<div class="container section" style="border-top: none; padding-top: 0;">
+		<div class="post-list">
+			{
+				page.data.map((post) => (
+					<PostCard
+						href={`/blog/${post.id}/`}
+						image={post.data.image}
+						imageAlt={post.data.imageAlt}
+						date={dateFmt.format(post.data.date)}
+						title={post.data.title}
+						excerpt={post.data.excerpt}
+					/>
+				))
+			}
+		</div>
+
+		{
+			page.lastPage > 1 && (
+				<nav class="pagination" aria-label="Uutissivut">
+					{page.url.prev ? (
+						<a class="btn btn-ghost" href={page.url.prev}>
+							&larr; Uudemmat
+						</a>
+					) : (
+						<span />
+					)}
+					<span class="pagination-status">
+						Sivu {page.currentPage} / {page.lastPage}
+					</span>
+					{page.url.next ? (
+						<a class="btn btn-ghost" href={page.url.next}>
+							Vanhemmat &rarr;
+						</a>
+					) : (
+						<span />
+					)}
+				</nav>
+			)
+		}
+	</div>
+</PublicLayout>
