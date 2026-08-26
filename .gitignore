@@ -11,3 +11,6 @@ node_modules/
 
 # macOS-specific files
 .DS_Store
+
+# unlicensed reference images (e.g. watermarked stock comps) — local preview only, never commit
+*-DO-NOT-COMMIT.*

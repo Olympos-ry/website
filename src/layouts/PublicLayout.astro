@@ -1,0 +1,109 @@
+---
+import '../styles/site.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = 'Olympos ry — tähtitieteellinen yhdistys Lempäälässä.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fi">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title} · Olympos ry</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href="data:," />
+	</head>
+	<body>
+		<div class="starfield" aria-hidden="true">
+			<div class="layer layer-far"></div>
+			<div class="layer layer-mid"></div>
+			<div class="layer layer-near"></div>
+		</div>
+
+		<header class="site-header">
+			<div class="container site-nav">
+				<a class="brand" href="/">
+					<img class="brand-mark" src="/images/brand/olympos_logo_official_suomi.webp" alt="" width="36" height="36" />
+					Olympos ry
+				</a>
+				<ul class="nav-links">
+					<li><a href="/">Etusivu</a></li>
+					<li><a href="/blog/">Uutiset</a></li>
+					<li><a href="/#vaiheet">Vaiheet</a></li>
+					<li><a href="/#jaseneksi">Jäseneksi</a></li>
+					<li><a href="/#yhteystiedot">Yhteystiedot</a></li>
+					<li><a href="/docs/">Dokumentaatio</a></li>
+				</ul>
+			</div>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="container footer-row">
+				<span>© {new Date().getFullYear()} Olympos ry</span>
+				<div class="footer-links">
+					<a href="https://www.facebook.com/groups/248318741873173" target="_blank" rel="noopener"
+						>Facebook</a
+					>
+					<a href="https://youtube.com/@Olymposry-finland" target="_blank" rel="noopener">YouTube</a>
+					<a href="https://chat.whatsapp.com/FICi0uVBYgf82dMv9ZfRtQ" target="_blank" rel="noopener"
+						>WhatsApp</a
+					>
+					<a href="https://www.olymposry.com/allsky/latest_image.jpg" target="_blank">Allsky</a>
+				</div>
+			</div>
+		</footer>
+
+		<script>
+			const layers = document.querySelectorAll<HTMLElement>('.starfield .layer');
+			// far -> near: [scroll speed fraction, background tile height in px — must match
+			// the layer's background-size in site.css so the wrapped offset stays seamless]
+			const config = [
+				{ speed: 0.08, tile: 260 },
+				{ speed: 0.2, tile: 340 },
+				{ speed: 0.4, tile: 460 },
+			];
+
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			if (layers.length && !reduceMotion) {
+				let ticking = false;
+
+				const apply = () => {
+					const y = window.scrollY;
+					layers.forEach((layer, i) => {
+						const { speed, tile } = config[i % config.length];
+						// Wrapping to +/- one tile keeps the offset small (so the -500px
+						// overscan in site.css never gets exceeded) while looking identical
+						// to an unbounded offset, since the background repeats every `tile`px.
+						// transform (not background-position) so this stays compositor-only.
+						const offset = (y * speed) % tile;
+						layer.style.transform = `translate3d(0, ${offset}px, 0)`;
+					});
+					ticking = false;
+				};
+
+				window.addEventListener(
+					'scroll',
+					() => {
+						if (!ticking) {
+							requestAnimationFrame(apply);
+							ticking = true;
+						}
+					},
+					{ passive: true },
+				);
+
+				apply();
+			}
+		</script>
+	</body>
+</html>

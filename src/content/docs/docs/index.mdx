@@ -1,0 +1,50 @@
+---
+title: Technical documentation
+description: Technical reference for the observatory hardware, imaging trains, software and service history.
+template: splash
+hero:
+  tagline: Hardware manuals, imaging trains, software setup and service history for the observatory.
+  actions:
+    - text: Browse hardware
+      link: /docs/hardware/
+      icon: right-arrow
+      variant: primary
+    - text: Network overview
+      link: /docs/general/network/
+      icon: right-arrow
+      variant: minimal
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Members-only section">
+  This documentation section is not meant for public visibility even if the rest of the site
+  (home, blog) is public — it does not contain real secrets, but network layout and internal
+  procedures live here and shouldn't be handed to outsiders. Access to `/docs/*` should stay
+  gated separately from the public pages. See `[[public-site-access-split]]` — TODO once the
+  access mechanism for this section is decided.
+</Aside>
+
+<CardGrid>
+  <Card title="Hardware" icon="rocket">
+    One section per instrument: overview, imaging train, software setup, day-to-day operations,
+    and a service log.
+  </Card>
+  <Card title="General" icon="setting">
+    Shared infrastructure: network layout, physical access/keys, backup policy.
+  </Card>
+</CardGrid>
+
+## How to contribute
+
+This section is built from plain Markdown with [Astro Starlight](https://starlight.astro.build/).
+
+1. Clone this repo.
+2. Add or edit a `.md`/`.mdx` file under `src/content/docs/docs/`.
+3. If you added a new page, add it to the `sidebar` in `astro.config.mjs`.
+4. Preview locally: `npm install && npm run dev`, then open the printed `localhost` URL.
+5. Commit and push to `main` — CI builds and deploys automatically.
+
+If you did something to a piece of hardware, **add a line to its service log** — see the
+[C11 service log](/docs/hardware/c11/service-log/) for the format. It takes 30 seconds and saves
+the next person hours.

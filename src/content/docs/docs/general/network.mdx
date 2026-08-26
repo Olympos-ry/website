@@ -1,0 +1,42 @@
+---
+title: Network overview
+description: Observatory network layout, hostnames and remote access.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">
+  This page is why the whole site is currently kept private. If this site ever gets split into
+  public + members-only sections, **this page moves to members-only**, not public.
+</Aside>
+
+## Layout
+
+Internet uplink is **4G-based**, not fixed broadband (per the club's public news archive,
+connectivity was significantly improved 2026-03-29). Worth keeping in mind for anything
+bandwidth-sensitive.
+
+_TODO — rough diagram or description: 4G uplink → router → VLANs/segments → control PC(s) →
+mount/camera/dome network. Doesn't need to be exhaustive, just enough for a member to reason
+about what's reachable from where._
+
+## Hostnames / addresses
+
+| Host | Role | Address |
+|---|---|---|
+| _TODO_ | Control PC (C11) | _TODO_ |
+| _TODO_ | Router | _TODO_ |
+
+## Remote access
+
+All remote access to the internal network goes through **Tailscale** — this includes access to
+Home Assistant (see [Home Assistant](/docs/hardware/home-assistant/)) and anything else on the
+internal network. No other remote access path (port-forwarded RDP, etc.) should be set up.
+
+_TODO — how to request a Tailscale invite/access, and which devices/services are on the
+tailnet._
+
+## Recovery
+
+If the control PC dies, see [Backups](/docs/general/backups/) for where configs are stored and how
+to restore.

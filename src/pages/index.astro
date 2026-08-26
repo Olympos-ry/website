@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import PublicLayout from '../layouts/PublicLayout.astro';
+
+const latestPosts = (await getCollection('blog'))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.slice(0, 3);
+
+const dateFmt = new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const phases = [
+	{
+		title: 'Vaihe 1: Tähtitorni x 2, huoltorakennus ja havaintotasanne',
+		image: '/images/home/vaihe1.jpg',
+		body: 'Ensimmäisenä valmistui syyskuussa 2025 täysin etäohjattava ScopeDome 2M -torni Celestron C11 -kaukoputkella, Paramount MyT -jalustalla ja QHY268M-kameralla. Huoltorakennus viimeisteltiin elokuussa 2025, ja 7x3 metrin havaintotasanne on valmis harrastajien omille laitteille. Iglu.net-torni Celestron 1100 XLT -kaukoputkelle valmistuu vuoden 2026 ensimmäisellä puoliskolla.',
+	},
+	{
+		title: 'Vaihe 2: AZT-8 -tähtitornin viimeistely',
+		image: '/images/home/vaihe2.jpg',
+		body: 'Vuoden 2026 aikana viimeistellään Suomen suurimman harrastajakäyttöön tarkoitetun tähtitornin rakenteet: ulko- ja sisäpinnat, kupolin kääntökoneisto ja luukkujen avausmekanismi. Havaintolaitteita ei tässä vaiheessa vielä asenneta.',
+	},
+	{
+		title: 'Vaihe 3: AZT-8 -tähtitornin varustelu',
+		image: '/images/home/vaihe3.jpg',
+		body: 'Havaintolaitteiston hankinta ja asennusvalmistelut, ajoitettu vuodelle 2027. Neuvostovalmisteisen 700mm Cassegrain-kaukoputken lopulliset tekniset ratkaisut ovat vielä avoinna — osa komponenteista, pelkkä optiikka, tai kokonaan uusi jalusta.',
+	},
+	{
+		title: 'Vaihe 4: Käyttöönotto',
+		image: '/images/home/vaihe4.jpg',
+		body: 'Lopullinen varustelu ja käyttöönotto vuoden 2028 aikana. Täysin etäohjattava kaukoputki, kattava käyttökoulutus jäsenille, ja havaintokeskus täysin operatiivinen — sekä paikan päällä että etäyhteyden kautta.',
+	},
+];
+---
+
+<PublicLayout title="Etusivu">
+	<!--
+		TODO: once there's a real star-trail photo of the dome, swap the background-image on
+		.hero-banner (site.css) from /images/site/hero-placeholder.svg to the real photo path.
+		Nothing else needs to change — the gradient scrim and text sizing already assume a
+		photographic background.
+	-->
+	<div class="hero-banner">
+		<div class="container hero">
+			<h1>Olympos – unelmasta todeksi</h1>
+			<p class="lead">
+				Olympos ry on vuonna 1994 perustettu Pirkanmaalainen tähtiyhdistys. Rakennamme Lempäälään
+				tähtiharrastajien unelmaa, huipputason tähtitieteellistä havaintokeskusta harrastajien ja
+				suuren yleisönkin käyttöön. Ensimmäisenä syksyllä 2025 valmistui täysin etäohjattava
+				kupolimallinen tähtitorni Celestron C11 -kaukoputkella. Arviolta vuoden 2028 aikana käyttöön
+				otetaan myös erittäin järeä neuvostovalmisteinen AZT-8 Cassegrain (700&nbsp;mm) kaukoputki,
+				joka kruunaa Suomen suurimman harrastajakäyttöön tarkoitetun tähtitornin.
+			</p>
+			<div class="cta-row">
+				<a class="btn btn-primary" href="#jaseneksi">Liity jäseneksi</a>
+				<a class="btn btn-ghost" href="#vaiheet">Projektin vaiheet</a>
+				<a class="btn btn-ghost" href="/blog/">Uutiset</a>
+			</div>
+		</div>
+	</div>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-heading">
+				<h2>Viimeisimmät uutiset</h2>
+				<a class="view-all" href="/blog/">Kaikki uutiset &rarr;</a>
+			</div>
+			<div class="post-list">
+				{
+					latestPosts.map((post) => (
+						<article class="post-card">
+							{post.data.image && <img src={post.data.image} alt={post.data.imageAlt ?? ''} />}
+							<div class="body">
+								<div class="meta">{dateFmt.format(post.data.date)}</div>
+								<h3>
+									<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+								</h3>
+								<p>{post.data.excerpt}</p>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="vaiheet">
+		<div class="container">
+			<div class="section-heading">
+				<h2>Projektin vaiheet</h2>
+			</div>
+			<div class="card-grid">
+				{
+					phases.map((phase) => (
+						<div class="card">
+							<img
+								src={phase.image}
+								alt={phase.title}
+								style="width:100%; border-radius: 10px; margin-bottom: 14px; aspect-ratio: 16/10; object-fit: cover;"
+							/>
+							<h3>{phase.title}</h3>
+							<p>{phase.body}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="yhteistyokumppanit">
+		<div class="container">
+			<div class="section-heading">
+				<h2>Yhteistyökumppanit</h2>
+			</div>
+			<p style="color: var(--muted); max-width: 70ch;">
+				Havaintokeskuksen rakentaminen ei olisi mahdollista ilman laajaa verkostoa tukijoita ja
+				yhteistyökumppaneita — mukana ovat mm. <strong>Kantri Leader</strong> (rahoitus huoltorakennuksen
+				ja havaintotasanteen toteutukseen), <strong>Iglu Network Ltd</strong> (pääsponsori Iglu.net
+				Observatoriolle) ja <strong>Pihastamo Oy</strong> (kaivuri- ja maisemointipalvelut talkootyönä).
+			</p>
+		</div>
+	</section>
+
+	<section class="section" id="jaseneksi">
+		<div class="container">
+			<div class="card" style="padding: 32px;">
+				<h3 style="margin-top:0;">Tervetuloa mukaan Olympoksen toimintaan!</h3>
+				<p style="color: var(--muted);">
+					Olympos ry toivottaa uudet jäsenet asuinpaikasta riippumatta lämpimästi tervetulleiksi
+					osaksi innostavaa ja aktiivista tähtiharrastajien yhteisöä! Vuoden 2026 jäsenmaksu on
+					normaalijäseneltä 30&nbsp;EUR, kannattajajäseneltä 100&nbsp;EUR ja perhejäseneltä
+					10&nbsp;EUR. Jäsenenä pääset mukaan tähtinäytöksiin, koulutuksiin sekä tekemään
+					omatoimisia havaintoja yhdistyksen laadukkailla laitteilla – myös etäyhteydellä
+					kotisohvaltasi.
+				</p>
+				<div class="cta-row">
+					<a class="btn btn-primary" href="https://forms.gle/YQkKBg9ZxFvMw7vo7" target="_blank" rel="noopener">
+						Täytä jäsenhakemus
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="yhteystiedot">
+		<div class="container">
+			<div class="section-heading">
+				<h2>Yhteystiedot</h2>
+			</div>
+			<p style="color: var(--muted); max-width: 70ch;">
+				Olympos ry:n havaintokeskus sijaitsee rauhallisella paikalla Savontien varrella
+				Lempäälässä. Alue on täysin vailla näkyviä keinovalolähteitä, mikä takaa mahdollisimman
+				tumman taivaan ja optimaaliset havainnointiolosuhteet.
+			</p>
+			<p>
+				📍 Savontie 570, 37500 Lempäälä<br />
+				✉️ <a href="mailto:info@olymposry.com">info@olymposry.com</a>
+			</p>
+		</div>
+	</section>
+</PublicLayout>

@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import PublicLayout from '../../layouts/PublicLayout.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	return posts.map((post) => ({
+		params: { id: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateFmt = new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<PublicLayout title={post.data.title} description={post.data.excerpt}>
+	<div class="container post-header">
+		<div class="meta">{dateFmt.format(post.data.date)}</div>
+		<h1>{post.data.title}</h1>
+		{post.data.image && <img class="post-hero-image" src={post.data.image} alt={post.data.imageAlt ?? ''} />}
+	</div>
+	<div class="container post-body">
+		<Content />
+		<p><a href="/blog/">&larr; Takaisin uutisiin</a></p>
+	</div>
+</PublicLayout>

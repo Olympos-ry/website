@@ -1,0 +1,428 @@
+/*
+ * Stylesheet for the public site pages (home, blog) — plain Astro pages, not Starlight.
+ * Palette intentionally mirrors theme.css (the Starlight override) so /docs feels like the
+ * same site: near-black "night sky" background, plum/magenta accent carried over from the
+ * original olympos-website brand colors.
+ */
+
+:root {
+	color-scheme: dark;
+
+	--bg: hsl(220, 22%, 6%);
+	--bg-raised: hsl(220, 18%, 10%);
+	--ink: hsl(220, 14%, 96%);
+	--muted: hsl(220, 8%, 65%);
+	--brand: hsl(322, 48%, 56%);
+	--brand-ink: hsl(322, 70%, 88%);
+	--border: hsl(220, 14%, 20%);
+	--radius: 14px;
+	--container: 1100px;
+	--shadow: 0 12px 32px hsla(220, 60%, 2%, 0.45);
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme='dark']) {
+		color-scheme: light;
+		--bg: hsl(220, 25%, 99%);
+		--bg-raised: hsl(0, 0%, 100%);
+		--ink: hsl(220, 20%, 10%);
+		--muted: hsl(220, 8%, 40%);
+		--brand: hsl(322, 45%, 40%);
+		--brand-ink: hsl(322, 55%, 26%);
+		--border: hsl(220, 14%, 88%);
+		--shadow: 0 8px 24px hsla(220, 40%, 30%, 0.08);
+	}
+}
+:root[data-theme='light'] {
+	color-scheme: light;
+	--bg: hsl(220, 25%, 99%);
+	--bg-raised: hsl(0, 0%, 100%);
+	--ink: hsl(220, 20%, 10%);
+	--muted: hsl(220, 8%, 40%);
+	--brand: hsl(322, 45%, 40%);
+	--brand-ink: hsl(322, 55%, 26%);
+	--border: hsl(220, 14%, 88%);
+	--shadow: 0 8px 24px hsla(220, 40%, 30%, 0.08);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Sticky header offset so anchor-linked sections don't land underneath it. */
+[id] {
+	scroll-margin-top: 84px;
+}
+
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font-family:
+		-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.6;
+}
+
+/*
+ * Parallax starfield — three fixed layers behind all content, each drifting at a different
+ * rate as the page scrolls (see the inline script in PublicLayout.astro). Dark mode only;
+ * hidden entirely in light mode and for prefers-reduced-motion (falls back to static).
+ */
+.starfield {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+:root[data-theme='light'] .starfield {
+	display: none;
+}
+
+.starfield .layer {
+	/* Overscanned on all sides by more than the largest tile size (460px) below, so that
+	   translateY wrapped to +/- one tile (see PublicLayout.astro) never exposes an edge. */
+	position: absolute;
+	inset: -500px 0;
+	background-repeat: repeat;
+	will-change: transform;
+	transform: translate3d(0, 0, 0);
+}
+
+.starfield .layer-far {
+	background-image:
+		radial-gradient(1px 1px at 15% 20%, hsla(0, 0%, 100%, 0.5), transparent),
+		radial-gradient(1px 1px at 40% 70%, hsla(0, 0%, 100%, 0.4), transparent),
+		radial-gradient(1px 1px at 65% 35%, hsla(0, 0%, 100%, 0.5), transparent),
+		radial-gradient(1px 1px at 85% 80%, hsla(0, 0%, 100%, 0.35), transparent),
+		radial-gradient(1px 1px at 25% 90%, hsla(0, 0%, 100%, 0.4), transparent);
+	background-size: 260px 260px;
+	opacity: 0.75;
+}
+
+.starfield .layer-mid {
+	background-image:
+		radial-gradient(1.5px 1.5px at 10% 40%, hsla(0, 0%, 100%, 0.6), transparent),
+		radial-gradient(1.5px 1.5px at 50% 15%, hsla(0, 0%, 100%, 0.5), transparent),
+		radial-gradient(1.5px 1.5px at 75% 60%, hsla(0, 0%, 100%, 0.6), transparent),
+		radial-gradient(1.5px 1.5px at 30% 85%, hsla(0, 0%, 100%, 0.45), transparent),
+		radial-gradient(1.5px 1.5px at 90% 25%, hsla(322, 60%, 85%, 0.5), transparent);
+	background-size: 340px 340px;
+	opacity: 0.85;
+}
+
+.starfield .layer-near {
+	background-image:
+		radial-gradient(2px 2px at 20% 55%, hsla(0, 0%, 100%, 0.85), transparent),
+		radial-gradient(2px 2px at 60% 20%, hsla(322, 70%, 88%, 0.75), transparent),
+		radial-gradient(2px 2px at 80% 75%, hsla(0, 0%, 100%, 0.8), transparent),
+		radial-gradient(1.5px 1.5px at 45% 45%, hsla(0, 0%, 100%, 0.7), transparent);
+	background-size: 460px 460px;
+	opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.starfield .layer {
+		transform: none !important;
+	}
+}
+
+.container {
+	width: min(var(--container), 92vw);
+	margin-inline: auto;
+}
+
+a {
+	color: var(--brand-ink);
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.15;
+	font-weight: 700;
+}
+
+/* Header / nav */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: hsla(220, 22%, 6%, 0.82);
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--border);
+}
+:root[data-theme='light'] .site-header {
+	background: hsla(0, 0%, 100%, 0.82);
+}
+.site-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 0;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 700;
+	font-size: 1.05rem;
+	color: var(--ink);
+}
+.brand:hover {
+	text-decoration: none;
+	color: var(--ink);
+}
+.brand-mark {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	object-fit: contain;
+	display: block;
+}
+.nav-links {
+	display: flex;
+	gap: 22px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	flex-wrap: wrap;
+}
+.nav-links a {
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+.nav-links a:hover {
+	color: var(--ink);
+}
+
+/* Hero */
+.hero-banner {
+	position: relative;
+	background-image: linear-gradient(180deg, hsla(220, 30%, 4%, 0.35), hsla(220, 30%, 4%, 0.85)),
+		linear-gradient(100deg, hsla(220, 30%, 4%, 0.9) 0%, hsla(220, 30%, 4%, 0.55) 45%, hsla(220, 30%, 4%, 0.1) 75%),
+		/*
+		 * TEMPORARY local-only reference crop — hero-reference-DO-NOT-COMMIT.jpg is gitignored
+		 * (watermarked Getty comp, not licensed) and only exists on this machine. Swap back to
+		 * hero-placeholder.svg, or to the real photo once shot, before this is ever committed.
+		 */
+		url('/images/site/hero-reference-DO-NOT-COMMIT.jpg');
+	background-size: cover;
+	background-position: right bottom;
+	border-bottom: 1px solid var(--border);
+}
+.hero {
+	padding: 96px 0 72px;
+	text-align: left;
+}
+.hero h1 {
+	font-size: clamp(2rem, 4vw, 3rem);
+	margin: 0 0 18px;
+	color: hsl(220, 14%, 97%);
+}
+.hero .lead {
+	max-width: 62ch;
+	color: hsl(220, 10%, 82%);
+	font-size: 1.05rem;
+}
+.cta-row {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 28px;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: 999px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	border: 1px solid transparent;
+}
+.btn:hover {
+	text-decoration: none;
+}
+.btn-primary {
+	background: var(--brand);
+	color: hsl(220, 20%, 8%);
+}
+.btn-primary:hover {
+	background: var(--brand-ink);
+}
+.btn-ghost {
+	border-color: var(--border);
+	color: var(--ink);
+}
+.btn-ghost:hover {
+	border-color: var(--brand);
+	color: var(--brand-ink);
+}
+
+/* Sections */
+.section {
+	padding: 56px 0;
+	border-top: 1px solid var(--border);
+}
+.section-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 28px;
+}
+.section-heading h2 {
+	font-size: 1.6rem;
+	margin: 0;
+}
+.section-heading .view-all {
+	font-size: 0.9rem;
+	white-space: nowrap;
+}
+
+/* Cards */
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 20px;
+}
+.card {
+	background: var(--bg-raised);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 22px;
+	box-shadow: var(--shadow);
+}
+.card h3 {
+	margin-top: 0;
+	font-size: 1.05rem;
+}
+.card p {
+	color: var(--muted);
+	margin-bottom: 0;
+}
+
+/* Blog list */
+.post-list {
+	display: grid;
+	gap: 18px;
+}
+.post-card {
+	display: grid;
+	grid-template-columns: 200px 1fr;
+	gap: 20px;
+	background: var(--bg-raised);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+.post-card img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.post-card .body {
+	padding: 18px 20px 18px 0;
+}
+.post-card .meta {
+	color: var(--muted);
+	font-size: 0.82rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.post-card h3 {
+	margin: 6px 0 8px;
+	font-size: 1.15rem;
+}
+.post-card h3 a {
+	color: var(--ink);
+}
+.post-card p {
+	color: var(--muted);
+	margin: 0;
+}
+@media (max-width: 640px) {
+	.post-card {
+		grid-template-columns: 1fr;
+	}
+	.post-card .body {
+		padding: 0 16px 16px;
+	}
+	.post-card img {
+		aspect-ratio: 16/9;
+	}
+}
+
+/* Post page */
+.post-header {
+	padding: 64px 0 24px;
+}
+.post-header .meta {
+	color: var(--muted);
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.post-header h1 {
+	font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+	margin: 10px 0 0;
+}
+.post-hero-image {
+	width: 100%;
+	max-height: 480px;
+	object-fit: cover;
+	border-radius: var(--radius);
+	margin: 24px 0 8px;
+	border: 1px solid var(--border);
+}
+.post-body {
+	padding-bottom: 64px;
+	max-width: 70ch;
+}
+.post-body p {
+	color: hsl(220, 10%, 85%);
+}
+:root[data-theme='light'] .post-body p {
+	color: var(--ink);
+}
+
+/* Footer */
+.site-footer {
+	border-top: 1px solid var(--border);
+	padding: 32px 0;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+.footer-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.footer-links {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+}
