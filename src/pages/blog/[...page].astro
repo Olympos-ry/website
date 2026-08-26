@@ -44,9 +44,9 @@ const dateFmt = new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'long'
 		{
 			page.lastPage > 1 && (
 				<nav class="pagination" aria-label="Uutissivut">
-					{page.url.prev ? (
-						<a class="btn btn-ghost" href={page.url.prev}>
-							&larr; Uudemmat
+					{page.url.next ? (
+						<a class="btn btn-ghost" href={page.url.next}>
+							&larr; Vanhemmat
 						</a>
 					) : (
 						<span />
@@ -54,9 +54,9 @@ const dateFmt = new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'long'
 					<span class="pagination-status">
 						Sivu {page.currentPage} / {page.lastPage}
 					</span>
-					{page.url.next ? (
-						<a class="btn btn-ghost" href={page.url.next}>
-							Vanhemmat &rarr;
+					{page.url.prev ? (
+						<a class="btn btn-ghost" href={page.url.prev}>
+							Uudemmat &rarr;
 						</a>
 					) : (
 						<span />
