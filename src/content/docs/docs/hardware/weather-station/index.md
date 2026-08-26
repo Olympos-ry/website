@@ -1,24 +1,24 @@
 ---
-title: Weather station — Overview
-description: Spec sheet and integration for the observatory's weather station.
+title: Sääasema — Yleiskatsaus
+description: Havaintokeskuksen sääaseman tekniset tiedot ja integraatio.
 ---
 
-## Spec sheet
+## Tekniset tiedot
 
-| Item | Value |
+| Osa | Arvo |
 |---|---|
-| Model | WeatherXM station |
-| Installed | 2025-08-26 |
-| Public output | [WeatherXM Explorer — boxy-tan-autumn](https://explorer.weatherxm.com/stations/boxy-tan-autumn) |
-| Integration | Home Assistant (configured 2026-03-29) — see [Home Assistant](/docs/hardware/home-assistant/) |
+| Malli | WeatherXM-sääasema |
+| Asennettu | 26.8.2025 |
+| Julkinen tuloste | [WeatherXM Explorer — boxy-tan-autumn](https://explorer.weatherxm.com/stations/boxy-tan-autumn) |
+| Integraatio | Home Assistant (konfiguroitu 29.3.2026) — katso [Home Assistant](/docs/hardware/home-assistant/) |
 
-## Status
+## Tila
 
-Operational. Also earns a small amount of WeatherXM token income for the club as a side effect
-of hosting the station — not the primary reason it's there, but worth knowing about.
+Toiminnassa. Tuottaa myös hieman WeatherXM-tokentuloa yhdistykselle sivutuotteena sääaseman
+isännöinnistä — ei sen olemassaolon pääsyy, mutta hyvä tietää.
 
-## Known quirks
+## Tunnetut kummallisuudet
 
 - _TODO_
 
-See also: [service log](/docs/hardware/weather-station/service-log/).
+Katso myös: [huoltoloki](/docs/hardware/weather-station/service-log/).

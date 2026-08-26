@@ -1,21 +1,22 @@
 ---
-title: Observation platform — Overview
-description: Shared equipment on the members' observation platform.
+title: Havaintotasanne — Yleiskatsaus
+description: Jäsenten havaintotasanteen yhteiskäyttöinen kalusto.
 ---
 
-The observation platform (7.5m × 3m, railed on the south and north sides) is where members set
-up their own equipment, and also hosts some club-owned equipment for shared/member use — as
-opposed to the two remote-controlled instruments (C11, AZT-8), which live in their own domes.
+Havaintotasanne (7,5m × 3m, kaiteet etelä- ja pohjoispuolella) on paikka, jossa jäsenet
+pystyttävät omia laitteitaan, ja se isännöi myös yhdistyksen omistamaa kalustoa
+yhteis-/jäsenkäyttöön — toisin kuin kaksi etäohjattavaa laitetta (C11, AZT-8), jotka asuvat
+omissa kupoleissaan.
 
-## Shared equipment
+## Yhteiskäyttöinen kalusto
 
-| Item | Notes |
+| Osa | Huomiot |
 |---|---|
-| Meade LXD-75 ME5 GoTo mount | Fixed on a pre-polar-aligned pillar on the platform. GoTo + tracking motor, Vixen dovetail, max payload ~15kg. Free for members to use with their own OTA. |
-| Coronado PST solar telescope | H-alpha solar scope, Vixen dovetail — fits the LXD-75 mount above. For solar observing (prominences, flares, sunspots). |
+| Meade LXD-75 ME5 GoTo-jalusta | Kiinnitetty tasanteen valmiiksi napasuunnattuun pilariin. GoTo + seurantamoottori, Vixen-kiinnitys, maksimikuorma ~15kg. Vapaasti jäsenten käytettävissä omalla putkella. |
+| Coronado PST -aurinkoteleskooppi | H-alfa-aurinkoputki, Vixen-kiinnitys — sopii yllä olevaan LXD-75-jalustaan. Auringon havainnointiin (protuberanssit, flaret, auringonpilkut). |
 
-## Known quirks
+## Tunnetut kummallisuudet
 
 - _TODO_
 
-See also: [service log](/docs/hardware/observation-platform/service-log/).
+Katso myös: [huoltoloki](/docs/hardware/observation-platform/service-log/).

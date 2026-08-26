@@ -1,21 +1,23 @@
 ---
-title: Observatory access & keys
-description: Physical access, key holders, and who to contact.
+title: Havaintokeskuksen pääsy ja avaimet
+description: Fyysinen pääsy, avainten haltijat, ja keneen ottaa yhteyttä.
 ---
 
-## Key holders
+## Avainten haltijat
 
-| Name | Contact | Notes |
+| Nimi | Yhteystieto | Huomiot |
 |---|---|---|
 | _TODO_ | _TODO_ | |
 
-## Alarm / entry procedure
+## Hälytys / sisäänpääsykäytäntö
 
-- **Boom gate** at the road: locked with a numeric combination lock. Code is distributed to
-  members by email (rotation policy: _TODO_).
-- **Main door**: Yale smart lock with remote/app control (remote control capability added
-  2025-05-10). _TODO — who has app access, how to request it, alarm system details if any._
+- **Puomi** tien varrella: lukittu numerolukolla. Koodi jaetaan jäsenille sähköpostitse
+  (kiertokäytäntö: _TODO_).
+- **Pääovi**: Yale-älylukko etäohjauksella/sovelluksella (etäohjausominaisuus lisätty
+  10.5.2025). _TODO — kenellä on sovelluskäyttöoikeus, miten sitä pyydetään, hälytysjärjestelmän
+  tiedot jos sellainen on._
 
-## On-site safety
+## Turvallisuus tontilla
 
-- _TODO — anything relevant to visiting the site (roof/dome hazards, power isolation, etc.)_
+- _TODO — mikä tahansa tontilla vierailuun liittyvä (katto-/kupolivaarat, sähkön eristäminen
+  jne.)_

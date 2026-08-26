@@ -1,24 +1,26 @@
 ---
-title: AZT-8 — Service log
-description: Chronological maintenance history and open TODOs for the AZT-8.
+title: AZT-8 — Huoltoloki
+description: AZT-8:n huoltohistoria ja avoimet tehtävät aikajärjestyksessä.
 ---
 
-## Open items
+## Avoimet tehtävät
 
-- [ ] Decide final telescope configuration (refurbish original AZT-8 mount/tube vs. new mount +
-      modern tube) — see [overview](/docs/hardware/azt8/). Tied to the 2025-11-01 Kulttuurirahasto
-      grant application's ~2-year timeline (~2027, unofficial).
-- [ ] Mirror recoat — get quotes, target _TODO_ (depends on the configuration decision above)
+- [ ] Päätä kaukoputken lopullinen kokoonpano (alkuperäisen AZT-8-jalustan/putken kunnostus vs.
+      uusi jalusta + moderni putki) — katso [yleiskatsaus](/docs/hardware/azt8/). Sidoksissa
+      1.11.2025 jätetyn Kulttuurirahasto-hakemuksen ~2 vuoden aikatauluun (~2027, epävirallinen).
+- [ ] Peilin uudelleenpinnoitus — hanki tarjouksia, tavoite _TODO_ (riippuu yllä olevasta
+      kokoonpanopäätöksestä)
 - [ ] _TODO_
 
-## Log
+## Loki
 
-### 2026-08-26 — TSW (backfill)
+### 26.8.2026 — TSW (jälkikäteen täydennetty)
 
-Backfilled from the club's public news archive: dome under construction (rotation + shutter
-mechanism, surfaces), telescope configuration undecided, 2025-11-01 Kulttuurirahasto grant
-application targeting operational status in ~2 years. See [overview](/docs/hardware/azt8/).
+Täydennetty yhdistyksen julkisesta uutisarkistosta: kupoli rakenteilla (pyöritys- ja
+luukkumekanismi, pinnat), kaukoputken kokoonpano ei päätetty, 1.11.2025 jätetty
+Kulttuurirahasto-hakemus tähtää käyttökuntoon noin 2 vuodessa. Katso
+[yleiskatsaus](/docs/hardware/azt8/).
 
-### 2026-08-25 — TSW
+### 25.8.2026 — TSW
 
-Page created. Backfill known history of the instrument here.
+Sivu luotu. Täydennä laitteen tunnettu historia tähän.

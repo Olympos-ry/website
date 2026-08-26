@@ -1,17 +1,17 @@
 ---
-title: Weather station — Service log
-description: Chronological maintenance history and open TODOs for the weather station.
+title: Sääasema — Huoltoloki
+description: Sääaseman huoltohistoria ja avoimet tehtävät aikajärjestyksessä.
 ---
 
-## Open items
+## Avoimet tehtävät
 
-- [ ] Document exact mount location and Home Assistant entity name(s).
+- [ ] Dokumentoi tarkka asennuspaikka ja Home Assistant -entiteettinimi/-nimet.
 - [ ] _TODO_
 
-## Log
+## Loki
 
-### 2026-08-26 — TSW (backfill)
+### 26.8.2026 — TSW (jälkikäteen täydennetty)
 
-Page created from the club's public news archive: WeatherXM station installed 2025-08-26,
-configured into Home Assistant 2026-03-29. Install/setup history predating this page still
-needs to be backfilled.
+Sivu luotu yhdistyksen julkisesta uutisarkistosta: WeatherXM-sääasema asennettu 26.8.2025,
+konfiguroitu Home Assistantiin 29.3.2026. Asennushistoria ennen tätä sivua pitää vielä
+täydentää.

@@ -1,57 +1,58 @@
 ---
-title: C11 — Overview
-description: Spec sheet for the observatory's Celestron 11" SCT.
+title: C11 — Yleiskatsaus
+description: Havaintokeskuksen Celestron 11" SCT:n tekniset tiedot.
 ---
 
-## Spec sheet
+## Tekniset tiedot
 
-| Item | Value |
+| Osa | Arvo |
 |---|---|
-| Optical tube | Celestron C11 XLT (11" / 279mm SCT) — unverified: assumed XLT based on description, not confirmed against the physical unit's label/serial |
-| Aperture | 279.4 mm |
-| Focal length (native) | 2800 mm — *unverified: from Celestron/retailer spec sheets, not measured on this unit* |
-| Focal ratio (native) | f/10 — *unverified, see above* |
-| Mount | Paramount MyT |
-| Camera | QHY268M |
-| Filter wheel | QHYCFW3 |
-| Focuser | _TODO_ |
-| Guide camera / OAG | ZWO OAG (basic model, not OAG-L) — thickness 16.5mm |
-| Control PC | _TODO_ hostname / location |
+| Putki | Celestron C11 XLT (11" / 279mm SCT) — vahvistamaton: XLT oletettu kuvauksen perusteella, ei varmistettu laitteen omasta merkinnästä/sarjanumerosta |
+| Aukko | 279,4 mm |
+| Polttoväli (natiivi) | 2800 mm — *vahvistamaton: Celestronin/jälleenmyyjän tekniset tiedot, ei mitattu tästä yksilöstä* |
+| Aukkosuhde (natiivi) | f/10 — *vahvistamaton, katso yllä* |
+| Jalusta | Paramount MyT |
+| Kamera | QHY268M |
+| Suodinpyörä | QHYCFW3 |
+| Tarkennin | _TODO_ |
+| Ohjaustähtikamera / OAG | ZWO OAG (perusmalli, ei OAG-L) — paksuus 16,5mm |
+| Ohjaus-PC | _TODO_ konenimi / sijainti |
 
-Native focal length/ratio are standard Celestron C11 XLT figures ([Celestron](https://www.celestron.com/products/c11-optical-tube-assembly-cge-dovetail), [Agena Astro](https://agenaastro.com/celestron-c11-a-xlt-cge-ota-91036-xlt.html)), not specific to this unit — worth double-checking against the OTA's own label next time someone's at the mount, and updating this note once confirmed.
+Natiivi polttoväli/aukkosuhde ovat Celestron C11 XLT:n vakioarvot ([Celestron](https://www.celestron.com/products/c11-optical-tube-assembly-cge-dovetail), [Agena Astro](https://agenaastro.com/celestron-c11-a-xlt-cge-ota-91036-xlt.html)), ei tälle yksilölle mitattuja — kannattaa tarkistaa putken omasta merkinnästä seuraavan kerran kun joku on jalustalla, ja päivittää tämä huomautus kun vahvistettu.
 
-## Status
+## Tila
 
-Currently the only fully remote-controllable instrument at the observatory.
+Tällä hetkellä ainoa täysin etäohjattava laite havaintokeskuksella.
 
-## Housing — ScopeDome 2M
+## Kupoli — ScopeDome 2M
 
-The C11 sits inside a **ScopeDome 2M**: a commercially made dome, 2m diameter, ~2.5m tall,
-~250kg, rated for OTAs up to 12" SCT. It was donated to the club, picked up from Luhalahti and
-moved to the observation site on 2025-07-27, and installed with its concrete pillar base shortly
-after. First light through the C11 was 2025-09-24.
+C11 sijaitsee **ScopeDome 2M** -kupolissa: kaupallisesti valmistettu kupoli, halkaisija 2m,
+korkeus ~2,5m, paino ~250kg, mitoitettu putkille aina 12" SCT:hen asti. Se saatiin yhdistykselle
+lahjoituksena, noudettiin Luhalahdesta ja siirrettiin havaintopaikalle 27.7.2025, ja asennettiin
+betoniseen pilariperustukseen pian sen jälkeen. Ensivalo C11:llä oli 24.9.2025.
 
-Dome and OTA are always serviced together in practice (the same visit that touches the imaging
-train also tends to touch dome rotation/sync), so they share this page and one
-[service log](/docs/hardware/c11/service-log/) rather than being split into separate pages.
+Kupolia ja putkea huolletaan käytännössä aina yhdessä (sama käynti, jolla säädetään kuvausjunaa,
+koskee usein myös kupolin pyöritystä/synkronointia), joten ne jakavat tämän sivun ja yhden
+[huoltolokin](/docs/hardware/c11/service-log/) sen sijaan että niillä olisi erilliset sivut.
 
-![ScopeDome 2M (red) next to the AZT-8 dome under construction, seen from the finished observation platform](/images/blog/20250906_havaintotasanne_valmis.jpg)
+![ScopeDome 2M (punainen) AZT-8:n rakenteilla olevan kupolin vieressä, kuvattu valmiilta havaintotasanteelta](/images/blog/20250906_havaintotasanne_valmis.jpg)
 
-*Placeholder photo — from the 2025-09-06 construction update. Replace with a current photo once
-available.*
+*Väliaikainen kuva — 6.9.2025 rakennuspäivityksestä. Vaihdetaan ajantasaiseen kuvaan kun
+sellainen on saatavilla.*
 
-## Known quirks
+## Tunnetut kummallisuudet
 
-- Dome auto-rotation (dome following the OTA, including across a meridian flip) depends on the
-  declination axis length being set correctly in the dome-sync geometry settings — on a German
-  equatorial mount this determines where the OTA actually sits relative to the dome's center,
-  and getting it wrong causes the dome to track noticeably worse. Confirmed working correctly as
-  of 2026-08.
-- The imaging train and mount hardware use a mix of **metric and imperial threads** — no map of
-  which fastener/adapter is which exists yet, so don't assume and don't force a fit. Bring both
-  metric and imperial hex/Allen keys when working on this setup. Building a proper thread map is
-  an open item — see [service log](/docs/hardware/c11/service-log/).
-- _TODO — anything else that regularly bites people, e.g. "focuser sticks below -5°C"._
+- Kupolin automaattinen pyöritys (kupoli seuraa putkea, myös meridiaaniflipin yli) riippuu siitä,
+  että deklinaatioakselin pituus on asetettu oikein kupolin synkronoinnin geometria-asetuksissa —
+  saksalaisella ekvatoriaalijalustalla tämä määrittää, missä putki todellisuudessa sijaitsee
+  suhteessa kupolin keskipisteeseen, ja väärä arvo saa kupolin seuraamaan selvästi huonommin.
+  Vahvistettu toimivaksi 8/2026.
+- Kuvausjunassa ja jalustan kiinnityksissä on sekaisin **metrisiä ja tuumakierteitä** — mitään
+  karttaa siitä, mikä kiinnitin/adapteri on kumpaakin, ei vielä ole, joten älä oleta äläkä
+  väännä väkisin. Ota mukaan sekä metriset että tuuma-avaimet kun työskentelet tämän kokoonpanon
+  kanssa. Kunnollisen kierrekartan tekeminen on avoin tehtävä — katso
+  [huoltoloki](/docs/hardware/c11/service-log/).
+- _TODO — mikä tahansa muu, mikä säännöllisesti yllättää, esim. "tarkennin jumittaa alle -5°C"._
 
-See also: [imaging train](/docs/hardware/c11/imaging-train/), [software](/docs/hardware/c11/software/),
-[operations](/docs/hardware/c11/operations/), [service log](/docs/hardware/c11/service-log/).
+Katso myös: [kuvausjuna](/docs/hardware/c11/imaging-train/), [ohjelmistot](/docs/hardware/c11/software/),
+[käyttö](/docs/hardware/c11/operations/), [huoltoloki](/docs/hardware/c11/service-log/).

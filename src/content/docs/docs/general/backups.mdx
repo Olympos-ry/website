@@ -1,32 +1,35 @@
 ---
-title: Backups
-description: Where device and software config backups live, and how they're protected.
+title: Varmuuskopiot
+description: Missä laitteiden ja ohjelmistojen konfiguraatiovarmuuskopiot sijaitsevat, ja miten ne on suojattu.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Config backups (router exports, mount/INDI configs, control PC dotfiles, etc.) live in a
-**separate, private repo**: `olympos-config-backups`. They are kept out of this repo on purpose
-— this site gets built and deployed, and a config export is exactly the kind of file that
-shouldn't accidentally end up in a build output.
+Konfiguraatiovarmuuskopiot (reitittimen viennit, jalustan/INDI:n asetukset, ohjaus-PC:n
+piilotiedostot jne.) sijaitsevat **erillisessä, yksityisessä repossa**: `olympos-config-backups`.
+Ne on tarkoituksella pidetty erossa tästä repostä — tämä sivusto buildataan ja julkaistaan, ja
+konfiguraatiovienti on juuri sellainen tiedosto joka ei saa vahingossa päätyä build-tulosteeseen.
 
-<Aside type="danger" title="These backups can contain real secrets">
-  Some device config exports embed live credentials (Wi-Fi PSKs, admin passwords, API tokens),
-  not just topology. Because of that, `olympos-config-backups` should be encrypted at rest
-  (e.g. [git-crypt](https://github.com/AGWA/git-crypt) or [sops](https://github.com/getsops/sops)
-  with age keys) — TODO: pick one and set it up before anything sensitive is committed there.
-  Do not paste secrets from that repo into this docs site, even in a private/internal page.
+<Aside type="danger" title="Nämä varmuuskopiot voivat sisältää oikeita salaisuuksia">
+  Osa laitteiden konfiguraatioviennistä sisältää eläviä tunnuksia (WiFi-salasanoja,
+  ylläpitäjän salasanoja, API-tokeneita), ei pelkkää topologiaa. Tästä syystä
+  `olympos-config-backups`-repon pitäisi olla salattu levolla (esim.
+  [git-crypt](https://github.com/AGWA/git-crypt) tai
+  [sops](https://github.com/getsops/sops) age-avaimilla) — TODO: valitse jompikumpi ja ota
+  käyttöön ennen kuin sinne committaa mitään arkaluontoista. Älä liitä salaisuuksia tuosta
+  reposta tähän dokumentaatiosivustoon, ei edes yksityiselle/sisäiselle sivulle.
 </Aside>
 
-## What goes where
+## Mikä kuuluu mihinkin
 
-| Content | Location |
+| Sisältö | Sijainti |
 |---|---|
-| How to configure something, procedures, checklists | This site (`docs`) |
-| Actual config file exports / dumps | `olympos-config-backups` (private, encrypted) |
-| Real secrets (passwords, keys, tokens) | A password manager / secrets vault — not git at all, even encrypted |
+| Miten jokin konfiguroidaan, käytännöt, tarkistuslistat | Tämä sivusto (`docs`) |
+| Varsinaiset konfiguraatiotiedostoviennit / dumpit | `olympos-config-backups` (yksityinen, salattu) |
+| Oikeat salaisuudet (salasanat, avaimet, tokenit) | Salasananhallinta / secrets vault — ei git mihinkään, ei edes salattuna |
 
-## Restore procedure
+## Palautusohje
 
-_TODO — once `olympos-config-backups` exists: how to pull a given device's latest backup and
-apply it (e.g. "router: Settings → Backup → Restore, upload `router/config-YYYY-MM-DD.bin`")._
+_TODO — kun `olympos-config-backups` on olemassa: miten haetaan tietyn laitteen viimeisin
+varmuuskopio ja otetaan se käyttöön (esim. "reititin: Asetukset → Varmuuskopiointi → Palauta,
+lataa `router/config-VVVV-KK-PP.bin`")._

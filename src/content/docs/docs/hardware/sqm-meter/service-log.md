@@ -1,19 +1,19 @@
 ---
-title: SQM meter — Service log
-description: Chronological maintenance history and open TODOs for the SQM meter.
+title: SQM-mittari — Huoltoloki
+description: SQM-mittarin huoltohistoria ja avoimet tehtävät aikajärjestyksessä.
 ---
 
-## Open items
+## Avoimet tehtävät
 
-- [ ] Document which host runs `bsm_reader` and its Home Assistant entity name(s) (see
-      [overview](/docs/hardware/sqm-meter/)).
+- [ ] Dokumentoi millä koneella `bsm_reader` pyörii ja mikä on sen Home Assistant
+      -entiteettinimi/-nimet (katso [yleiskatsaus](/docs/hardware/sqm-meter/)).
 - [ ] _TODO_
 
-## Log
+## Loki
 
-### 2026-08-26 — TSW
+### 26.8.2026 — TSW
 
-Page created: Black Sky Meter Pro, mounted near the WiFi antennas on the service building roof,
-feeding Home Assistant via the private
-[bsm_reader](https://github.com/Olympos-ry/bsm_reader) script. Install/setup history predating
-this page still needs to be backfilled.
+Sivu luotu: Black Sky Meter Pro, asennettu huoltorakennuksen katolle WiFi-antennien lähelle,
+syöttää Home Assistantia yksityisen
+[bsm_reader](https://github.com/Olympos-ry/bsm_reader)-skriptin kautta. Asennushistoria ennen
+tätä sivua pitää vielä täydentää.

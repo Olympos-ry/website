@@ -1,32 +1,32 @@
 ---
-title: SQM meter — Overview
-description: Spec sheet and integration for the observatory's sky quality meter.
+title: SQM-mittari — Yleiskatsaus
+description: Havaintokeskuksen taivaan kirkkautta mittaavan laitteen tekniset tiedot ja integraatio.
 ---
 
-## Spec sheet
+## Tekniset tiedot
 
-| Item | Value |
+| Osa | Arvo |
 |---|---|
-| Model | Black Sky Meter Pro |
-| Location | Roof of the service building, near the WiFi antennas / allsky camera |
-| Integration | Home Assistant, via a self-written reader script |
-| Reader repo | [github.com/Olympos-ry/bsm_reader](https://github.com/Olympos-ry/bsm_reader) (private) |
+| Malli | Black Sky Meter Pro |
+| Sijainti | Huoltorakennuksen katolla, WiFi-antennien/allsky-kameran lähellä |
+| Integraatio | Home Assistant, itse kirjoitetun lukijaskriptin kautta |
+| Lukijan repo | [github.com/Olympos-ry/bsm_reader](https://github.com/Olympos-ry/bsm_reader) (yksityinen) |
 
-## Status
+## Tila
 
-Operational, feeding SQM (sky brightness) readings into Home Assistant.
+Toiminnassa, syöttää SQM-lukemat (taivaan kirkkaus) Home Assistantiin.
 
-## Software / integration
+## Ohjelmisto / integraatio
 
-The `bsm_reader` script (private repo, linked above) reads the meter and pushes readings into
-Home Assistant. See that repo for the actual reader code, install steps, and any Home Assistant
-entity/sensor configuration.
+`bsm_reader`-skripti (yksityinen repo, linkki yllä) lukee mittaria ja lähettää lukemat Home
+Assistantiin. Katso repo itse lukijan koodia, asennusohjeita ja Home Assistantin
+entiteetti-/sensorikonfiguraatiota varten.
 
-_TODO — which host runs the reader script (a dedicated Pi? the same box as something else?),
-how often it polls, and the Home Assistant entity name(s) it feeds._
+_TODO — millä koneella lukijaskripti pyörii (oma Pi? sama kone kuin jokin muu?), kuinka usein
+se kysyy lukemia, ja mitä Home Assistant -entiteettinimeä/-nimiä se syöttää._
 
-## Known quirks
+## Tunnetut kummallisuudet
 
 - _TODO_
 
-See also: [service log](/docs/hardware/sqm-meter/service-log/).
+Katso myös: [huoltoloki](/docs/hardware/sqm-meter/service-log/).

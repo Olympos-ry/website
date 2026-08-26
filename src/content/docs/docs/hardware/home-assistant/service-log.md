@@ -1,20 +1,20 @@
 ---
-title: Home Assistant — Service log
-description: Chronological maintenance history and open TODOs for the Home Assistant instance.
+title: Home Assistant — Huoltoloki
+description: Home Assistant -asennuksen huoltohistoria ja avoimet tehtävät aikajärjestyksessä.
 ---
 
-## Open items
+## Avoimet tehtävät
 
-- [ ] Document which power switches and lights are exposed in Home Assistant, and their
-      entity names (see [overview](/docs/hardware/home-assistant/)).
-- [ ] Document which host runs Home Assistant.
+- [ ] Dokumentoi mitkä virtakytkimet ja valot on tuotu Home Assistantiin, ja niiden
+      entiteettinimet (katso [yleiskatsaus](/docs/hardware/home-assistant/)).
+- [ ] Dokumentoi millä koneella Home Assistant pyörii.
 - [ ] _TODO_
 
-## Log
+## Loki
 
-### 2026-08-26 — TSW
+### 26.8.2026 — TSW
 
-Page created: Home Assistant controls multiple power switches and some remote-controlled
-lighting on site, and receives SQM readings from the [SQM meter](/docs/hardware/sqm-meter/).
-All remote access to the internal network, including to Home Assistant, goes through Tailscale.
-Install/setup history predating this page still needs to be backfilled.
+Sivu luotu: Home Assistant ohjaa useita virtakytkimiä ja joitakin etäohjattavia valoja
+tontilla, ja vastaanottaa SQM-lukemat [SQM-mittarilta](/docs/hardware/sqm-meter/). Kaikki
+etäkäyttö sisäverkkoon, Home Assistant mukaan lukien, tapahtuu Tailscalen kautta.
+Asennushistoria ennen tätä sivua pitää vielä täydentää.

@@ -22,83 +22,89 @@ export default defineConfig({
     starlight({
       title: 'Olympos ry',
       description:
-        'Observatory hardware manuals, imaging trains, software configs and service history.',
+        'Havaintokeskuksen laitehuollot, kuvausjunat, ohjelmistoasetukset ja huoltohistoria.',
+      locales: {
+        root: {
+          label: 'Suomi',
+          lang: 'fi',
+        },
+      },
       social: {
         github: 'https://github.com/Olympos-ry',
       },
       customCss: ['./src/styles/theme.css'],
       sidebar: [
         {
-          label: 'Hardware',
+          label: 'Laitteisto',
           items: [
-            { label: 'Overview', slug: 'docs/hardware' },
+            { label: 'Yleiskatsaus', slug: 'docs/hardware' },
             {
               label: 'C11',
               collapsed: true,
               items: [
-                { label: 'Overview', slug: 'docs/hardware/c11' },
-                { label: 'Imaging train', slug: 'docs/hardware/c11/imaging-train' },
-                { label: 'Software', slug: 'docs/hardware/c11/software' },
-                { label: 'Operations', slug: 'docs/hardware/c11/operations' },
-                { label: 'Service log', slug: 'docs/hardware/c11/service-log' },
+                { label: 'Yleiskatsaus', slug: 'docs/hardware/c11' },
+                { label: 'Kuvausjuna', slug: 'docs/hardware/c11/imaging-train' },
+                { label: 'Ohjelmistot', slug: 'docs/hardware/c11/software' },
+                { label: 'Käyttö', slug: 'docs/hardware/c11/operations' },
+                { label: 'Huoltoloki', slug: 'docs/hardware/c11/service-log' },
               ],
             },
             {
               label: 'AZT-8 (700mm)',
               collapsed: true,
               items: [
-                { label: 'Overview', slug: 'docs/hardware/azt8' },
-                { label: 'Service log', slug: 'docs/hardware/azt8/service-log' },
+                { label: 'Yleiskatsaus', slug: 'docs/hardware/azt8' },
+                { label: 'Huoltoloki', slug: 'docs/hardware/azt8/service-log' },
               ],
             },
             {
-              label: 'Allsky camera',
+              label: 'Allsky-kamera',
               collapsed: true,
               items: [
-                { label: 'Overview', slug: 'docs/hardware/allsky' },
-                { label: 'Service log', slug: 'docs/hardware/allsky/service-log' },
+                { label: 'Yleiskatsaus', slug: 'docs/hardware/allsky' },
+                { label: 'Huoltoloki', slug: 'docs/hardware/allsky/service-log' },
               ],
             },
             {
-              label: 'SQM meter',
+              label: 'SQM-mittari',
               collapsed: true,
               items: [
-                { label: 'Overview', slug: 'docs/hardware/sqm-meter' },
-                { label: 'Service log', slug: 'docs/hardware/sqm-meter/service-log' },
+                { label: 'Yleiskatsaus', slug: 'docs/hardware/sqm-meter' },
+                { label: 'Huoltoloki', slug: 'docs/hardware/sqm-meter/service-log' },
               ],
             },
             {
               label: 'Home Assistant',
               collapsed: true,
               items: [
-                { label: 'Overview', slug: 'docs/hardware/home-assistant' },
-                { label: 'Service log', slug: 'docs/hardware/home-assistant/service-log' },
+                { label: 'Yleiskatsaus', slug: 'docs/hardware/home-assistant' },
+                { label: 'Huoltoloki', slug: 'docs/hardware/home-assistant/service-log' },
               ],
             },
             {
-              label: 'Weather station',
+              label: 'Sääasema',
               collapsed: true,
               items: [
-                { label: 'Overview', slug: 'docs/hardware/weather-station' },
-                { label: 'Service log', slug: 'docs/hardware/weather-station/service-log' },
+                { label: 'Yleiskatsaus', slug: 'docs/hardware/weather-station' },
+                { label: 'Huoltoloki', slug: 'docs/hardware/weather-station/service-log' },
               ],
             },
             {
-              label: 'Observation platform',
+              label: 'Havaintotasanne',
               collapsed: true,
               items: [
-                { label: 'Overview', slug: 'docs/hardware/observation-platform' },
-                { label: 'Service log', slug: 'docs/hardware/observation-platform/service-log' },
+                { label: 'Yleiskatsaus', slug: 'docs/hardware/observation-platform' },
+                { label: 'Huoltoloki', slug: 'docs/hardware/observation-platform/service-log' },
               ],
             },
           ],
         },
         {
-          label: 'General',
+          label: 'Yleistä',
           items: [
-            { label: 'Network overview', slug: 'docs/general/network' },
-            { label: 'Observatory access & keys', slug: 'docs/general/access' },
-            { label: 'Backups', slug: 'docs/general/backups' },
+            { label: 'Verkon yleiskuva', slug: 'docs/general/network' },
+            { label: 'Havaintokeskuksen pääsy ja avaimet', slug: 'docs/general/access' },
+            { label: 'Varmuuskopiot', slug: 'docs/general/backups' },
           ],
         },
       ],
