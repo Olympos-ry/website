@@ -1,0 +1,62 @@
+---
+title: Stellarium-horisonttimaskit
+description: Miten lisätä havaintokeskuksen todellinen horisontti Stellariumiin.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Stellarium tukee "landscape"-tiedostoja, joissa oikealta paikalta kuvattu 360°-panoraama
+näytetään taivaskartan taustalla todellisena horisonttina — puusto, rakennukset ja kupolit
+näkyvät siinä kohtaa taivasta missä ne oikeasti ovat. Tämä on kätevä tapa tarkistaa etukäteen,
+näkyykö jokin kohde havaintopaikalta ollenkaan, ilman että pitää mennä paikan päälle.
+
+## ScopeDomen horisontti
+
+Ensimmäinen maski on kuvattu ScopeDomen luota (kuvaaja: Jarno Paananen).
+
+- [olympos_scopedome_landscape.zip](/files/stellarium/scopedome/olympos_scopedome_landscape.zip)
+  (~2,7 MB) — sisältää `landscape.ini`:n ja panoraamakuvan valmiiksi oikeassa kansiorakenteessa.
+
+Alkuperäinen kuva oli 11904×5952 ja ~22 MB — Stellariumin oma ohjeistus suosittelee
+maisemakuville 2:1-kuvasuhdetta ja kahden potenssin mittoja (esim. 2048×1024, 4096×2048),
+ja varoittaa että tätä suurempia kuvia ei välttämättä saada ladattua kaikilla näytönohjaimilla.
+Kuva on siis pienennetty kokoon 2048×1024 (Stellariumin oma suositeltu maksimi), mikä samalla
+pudotti tiedostokoon murto-osaan eikä näy horisonttisiluetissa käytännössä lainkaan. Väritila
+(RGBA) täyttää Stellariumin vaatimukset — [Stellariumin oman ohjeen](https://stellarium.org/en_GB/landscapes.html)
+mukaan väripaletilla ei ole merkitystä, ainoastaan kuvasuhteella ja kahden potenssin mitoilla.
+
+`landscape.ini` sisältää myös havaintopaikan koordinaatit (leveys-/pituuspiiri, korkeus,
+aikavyöhyke), joten Stellarium voi asettaa sekä horisontin että sijainnin kerralla.
+
+_TODO — havaintotasanteelta kuvataan oma maskinsa myöhemmin, koska näkymä sieltä on hieman eri
+kuin ScopeDomelta. Lisätään tälle sivulle omana osionaan kun se on valmis._
+
+## Asennus Stellariumiin
+
+<Steps>
+1. Lataa ja pura yllä oleva zip-tiedosto — puretusta paketista tulee kansio
+   `olympos_scopedome`, jossa on `landscape.ini` ja panoraamakuva valmiiksi yhdessä.
+2. Etsi Stellariumin käyttäjäkohtainen `landscapes`-kansio:
+   - **Windows**: `%APPDATA%\Stellarium\landscapes\`
+   - **macOS**: `~/Library/Application Support/Stellarium/landscapes/`
+   - **Linux**: `~/.stellarium/landscapes/`
+3. Siirrä purettu `olympos_scopedome`-kansio kokonaisuudessaan tuohon `landscapes`-kansioon.
+4. Käynnistä Stellarium uudelleen jos se oli auki.
+5. Avaa näkymäasetukset (oletusnäppäin `F4`) → **Maisema**-välilehti → valitse listasta
+   "Olympos Ry ScopeDome".
+6. Stellarium kysyy yleensä haluatko käyttää myös maiseman mukana tullutta sijaintia — vastaa
+   kyllä, jos haluat Stellariumin näyttävän taivaan juuri havaintopaikalta katsottuna.
+</Steps>
+
+## Tekniset tiedot
+
+| Avain | Arvo | Merkitys |
+|---|---|---|
+| `type` | `spherical` | Koko pallokuvan kattava panoraama (ei vain vaakasuoraa nauhaa) |
+| `angle_rotatez` | `110` | Kuvan kiertokulma, jotta ilmansuunnat osuvat kohdalleen |
+| `maptex_top` | `90` | Kuvan yläreuna vastaa taivaan zeniittiä |
+| `latitude` / `longitude` / `altitude` | 61°23'27" N / 23°53'37" E / 179,2 m | Havaintopaikan sijainti |
+| `timezone` | `Europe/Helsinki` | Aikavyöhyke |
+
+Katso myös [Verkon yleiskuva](/docs/general/network/) ja [C11](/docs/hardware/c11/) — kupoli
+näkyy panoraamassa.
