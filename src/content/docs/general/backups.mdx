@@ -1,0 +1,32 @@
+---
+title: Backups
+description: Where device and software config backups live, and how they're protected.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Config backups (router exports, mount/INDI configs, control PC dotfiles, etc.) live in a
+**separate, private repo**: `olympos-config-backups`. They are kept out of this repo on purpose
+— this site gets built and deployed, and a config export is exactly the kind of file that
+shouldn't accidentally end up in a build output.
+
+<Aside type="danger" title="These backups can contain real secrets">
+  Some device config exports embed live credentials (Wi-Fi PSKs, admin passwords, API tokens),
+  not just topology. Because of that, `olympos-config-backups` should be encrypted at rest
+  (e.g. [git-crypt](https://github.com/AGWA/git-crypt) or [sops](https://github.com/getsops/sops)
+  with age keys) — TODO: pick one and set it up before anything sensitive is committed there.
+  Do not paste secrets from that repo into this docs site, even in a private/internal page.
+</Aside>
+
+## What goes where
+
+| Content | Location |
+|---|---|
+| How to configure something, procedures, checklists | This site (`docs`) |
+| Actual config file exports / dumps | `olympos-config-backups` (private, encrypted) |
+| Real secrets (passwords, keys, tokens) | A password manager / secrets vault — not git at all, even encrypted |
+
+## Restore procedure
+
+_TODO — once `olympos-config-backups` exists: how to pull a given device's latest backup and
+apply it (e.g. "router: Settings → Backup → Restore, upload `router/config-YYYY-MM-DD.bin`")._

@@ -1,0 +1,34 @@
+---
+title: Network overview
+description: Observatory network layout, hostnames and remote access.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">
+  This page is why the whole site is currently kept private. If this site ever gets split into
+  public + members-only sections, **this page moves to members-only**, not public.
+</Aside>
+
+## Layout
+
+_TODO — rough diagram or description: internet → router → VLANs/segments → control PC(s) →
+mount/camera/dome network. Doesn't need to be exhaustive, just enough for a member to reason
+about what's reachable from where._
+
+## Hostnames / addresses
+
+| Host | Role | Address |
+|---|---|---|
+| _TODO_ | Control PC (C11) | _TODO_ |
+| _TODO_ | Router | _TODO_ |
+
+## Remote access
+
+_TODO — how members connect in (VPN? Tailscale? port-forwarded RDP — please not that one),
+and where to request access._
+
+## Recovery
+
+If the control PC dies, see [Backups](/general/backups/) for where configs are stored and how
+to restore.

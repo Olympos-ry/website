@@ -1,0 +1,72 @@
+---
+title: C11 — Imaging train
+description: Exact optical/mechanical stack for the C11, including back-focus.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Document the exact order of components from the rear cell outward. This is the single most
+common thing to get wrong when a train is rebuilt from memory — write down real measured
+numbers, not nominal ones.
+
+<Aside type="danger" title="Open issue — backfocus is currently short">
+  Current stack (below) totals **135.5mm**, but the Starizona HD Coma Corrector spec calls for
+  **146mm**. That's a 10.5mm shortfall. Suspected cause: the **ZWO OAG-L thickness figure
+  (17.5mm) used below is probably wrong** — this was carried over quickly after swapping out the
+  TSOAG27 and hasn't been measured/verified against ZWO's spec sheet. Don't treat 135.5mm as
+  correct until this is resolved. See [service log](/hardware/c11/service-log/).
+</Aside>
+
+## Component stack (rear cell → camera)
+
+| # | Component | Thickness (mm) | Backfocus running total (mm) |
+|---|---|---|---|
+| 1 | C11 (SCTm) | 0 | 0 |
+| 2 | Starizona HD Coma Corrector (SCTf → M48f) | 0 | 0 |
+| 3 | M48 extensions (20 + 15 + 6 + ... — verify exact stack, was 80mm with old train) | 79 | 79 |
+| 4 | M48 spacer rings | 0.5 | 79.5 |
+| 5 | M48 plate | 5 | 84.5 |
+| 6 | ZWO OAG-L (off-axis guider) | 17.5 ⚠️ unverified, see below | 102 |
+| 7 | QHYCFW3 (filter wheel) | 17 | 119 |
+| 8 | Filter correction (Chroma) | −1 | 118 |
+| 9 | QHY268M (camera) | 17.5 | **135.5** |
+
+**Total back-focus: 135.5mm (target: 146mm per Starizona HD Coma Corrector spec — currently
+10.5mm short, unresolved).**
+
+### Previous train (for reference — replaced, do not use)
+
+Used a William Optics/Astro-Physics-style **TSOAG27** off-axis guider instead of the ZWO OAG-L.
+That train correctly summed to 146mm:
+
+| # | Component | Thickness (mm) | Backfocus running total (mm) |
+|---|---|---|---|
+| 1 | C11 (SCTm) | 0 | 0 |
+| 2 | Starizona HD Coma Corrector (SCTf → M48f) | 0 | 0 |
+| 3 | M48 extensions (20 + 15 + 6 + 5) | 80 | 80 |
+| 4 | M48 spacer rings | 0.5 | 80.5 |
+| 5 | TSOAG27 (M48f → T2m) | 27 | 107.5 |
+| 6 | T2 → M48 adapter | 0 | 107.5 |
+| 7 | M48 → QHYCFW3 adapter | 5 | 112.5 |
+| 8 | QHYCFW3 (filter wheel) | 17 | 129.5 |
+| 9 | Filter correction (Chroma) | −1 | 128.5 |
+| 10 | QHY268M (camera) | 17.5 | **146** |
+
+## Notes
+
+- 2026-08 change: TSOAG27 swapped for a ZWO OAG-L. M48 extensions were also reduced from 80mm
+  to 79mm as part of the same change (reason not yet recorded — check whether this was
+  intentional or a rounding/measurement artifact).
+- **TODO:** get the real ZWO OAG-L flange-to-sensor thickness from ZWO's spec sheet (or measure
+  it directly) and correct the table above. The most likely explanation for the 10.5mm shortfall
+  is that 17.5mm is not the right number for the OAG-L in this orientation/configuration.
+- _TODO — anything non-obvious about assembly order, tightening torque, orientation keys, etc._
+
+## Cabling
+
+| Port on control PC | Device |
+|---|---|
+| USB _TODO_ | _TODO_ |
+| USB _TODO_ | _TODO_ |
+
+{/* USB port assignments on Linux control boxes tend to drift after a reboot — note anything pinned by udev rules here. */}
