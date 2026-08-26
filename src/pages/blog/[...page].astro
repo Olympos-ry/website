@@ -15,7 +15,7 @@ const { page } = Astro.props;
 const dateFmt = new Intl.DateTimeFormat('fi-FI', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<PublicLayout title="Uutiset" description="Olympos ry:n uutiset ja kuulumiset.">
+<PublicLayout title="Uutiset" description="Olympos ry:n uutiset ja kuulumiset." noindex>
 	<div class="container">
 		<div class="post-header">
 			<h1>Uutiset</h1>

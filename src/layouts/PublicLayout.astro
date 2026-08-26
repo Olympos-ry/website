@@ -4,9 +4,19 @@ import '../styles/site.css';
 interface Props {
 	title: string;
 	description?: string;
+	/**
+	 * Set for pages whose URL/content isn't stable over time (e.g. paginated listings, where
+	 * what's on /blog/2/ shifts as new posts get added) — we want search engines to index the
+	 * permanent article pages they link to, not the shifting listing page itself.
+	 */
+	noindex?: boolean;
 }
 
-const { title, description = 'Olympos ry — tähtitieteellinen yhdistys Lempäälässä.' } = Astro.props;
+const {
+	title,
+	description = 'Olympos ry — tähtitieteellinen yhdistys Lempäälässä.',
+	noindex = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -16,6 +26,7 @@ const { title, description = 'Olympos ry — tähtitieteellinen yhdistys Lempä�
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title} · Olympos ry</title>
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex, follow" />}
 		<link rel="icon" href="data:," />
 	</head>
 	<body>
