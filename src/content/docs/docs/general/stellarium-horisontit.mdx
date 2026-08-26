@@ -10,53 +10,59 @@ näytetään taivaskartan taustalla todellisena horisonttina — puusto, rakennu
 näkyvät siinä kohtaa horisonttia missä ne oikeasti ovat. Tämä on kätevä tapa tarkistaa etukäteen,
 näkyykö jokin kohde havaintopaikalta ollenkaan, ilman että pitää mennä paikan päälle.
 
-## ScopeDomen horisontti
+Kaikki kolme maskia on kuvannut ja tehnyt sama henkilö (Jarno Paananen), joten ne toimivat
+samalla tavalla — asennusohje alla pätee kaikkiin.
 
-Ensimmäinen maski on kuvattu ScopeDomen luota (kuvaaja: Jarno Paananen).
+## Ladattavat maskit
 
-- [olympos_scopedome_landscape.zip](/files/stellarium/scopedome/olympos_scopedome_landscape.zip)
-  (~2,7 MB) — sisältää `landscape.ini`:n ja panoraamakuvan valmiiksi oikeassa kansiorakenteessa.
+| Paikka | Tiedosto | Huomiot |
+|---|---|---|
+| ScopeDome | [olympos_scopedome_landscape.zip](/files/stellarium/scopedome/olympos_scopedome_landscape.zip) (~2,7 MB) | C11:n kupoli |
+| Havaintotasanne | [olympos_tasanne_landscape.zip](/files/stellarium/tasanne/olympos_tasanne_landscape.zip) (~2,5 MB) | Näkymä hieman eri kuin ScopeDomelta |
+| Iglu | [olympos_iglu_landscape.zip](/files/stellarium/iglu/olympos_iglu_landscape.zip) (~2,7 MB) | Liukukattoinen havaintorakennus, rakenteilla havaintotasanteen lähellä |
 
-Alkuperäinen kuva oli 11904×5952 ja ~22 MB — Stellariumin oma ohjeistus suosittelee
-maisemakuville 2:1-kuvasuhdetta ja kahden potenssin mittoja (esim. 2048×1024, 4096×2048),
-ja varoittaa että tätä suurempia kuvia ei välttämättä saada ladattua kaikilla näytönohjaimilla.
-Kuva on siis pienennetty kokoon 2048×1024 (Stellariumin oma suositeltu maksimi), mikä samalla
-pudotti tiedostokoon murto-osaan eikä näy horisonttisiluetissa käytännössä lainkaan. Väritila
-(RGBA) täyttää Stellariumin vaatimukset — [Stellariumin oman ohjeen](https://stellarium.org/en_GB/landscapes.html)
-mukaan väripaletilla ei ole merkitystä, ainoastaan kuvasuhteella ja kahden potenssin mitoilla.
+Jokainen zip sisältää `landscape.ini`:n ja panoraamakuvan valmiiksi oikeassa
+kansiorakenteessa. Kukin `landscape.ini` sisältää myös oman havaintopaikkansa koordinaatit
+(leveys-/pituuspiiri, korkeus, aikavyöhyke), joten Stellarium voi asettaa sekä horisontin että
+sijainnin kerralla.
 
-`landscape.ini` sisältää myös havaintopaikan koordinaatit (leveys-/pituuspiiri, korkeus,
-aikavyöhyke), joten Stellarium voi asettaa sekä horisontin että sijainnin kerralla.
-
-_TODO — havaintotasanteelta kuvataan oma maskinsa myöhemmin, koska näkymä sieltä on hieman eri
-kuin ScopeDomelta. Lisätään tälle sivulle omana osionaan kun se on valmis._
+Alkuperäiset kuvat olivat 11904×5952 ja ~22–23 MB kappale — Stellariumin oma ohjeistus
+suosittelee maisemakuville 2:1-kuvasuhdetta ja kahden potenssin mittoja (esim. 2048×1024,
+4096×2048), ja varoittaa että tätä suurempia kuvia ei välttämättä saada ladattua kaikilla
+näytönohjaimilla. Kuvat on siis pienennetty kokoon 2048×1024 (Stellariumin oma suositeltu
+maksimi), mikä samalla pudotti tiedostokoot murto-osaan eikä näy horisonttisiluetissa
+käytännössä lainkaan. Väritila (RGBA) täyttää Stellariumin vaatimukset —
+[Stellariumin oman ohjeen](https://stellarium.org/en_GB/landscapes.html) mukaan väripaletilla ei
+ole merkitystä, ainoastaan kuvasuhteella ja kahden potenssin mitoilla.
 
 ## Asennus Stellariumiin
 
 <Steps>
-1. Lataa ja pura yllä oleva zip-tiedosto — puretusta paketista tulee kansio
-   `olympos_scopedome`, jossa on `landscape.ini` ja panoraamakuva valmiiksi yhdessä.
+1. Lataa ja pura haluamasi zip-tiedosto(t) — puretusta paketista tulee kansio (esim.
+   `olympos_scopedome`), jossa on `landscape.ini` ja panoraamakuva valmiiksi yhdessä.
 2. Etsi Stellariumin käyttäjäkohtainen `landscapes`-kansio:
    - **Windows**: `%APPDATA%\Stellarium\landscapes\`
    - **macOS**: `~/Library/Application Support/Stellarium/landscapes/`
    - **Linux**: `~/.stellarium/landscapes/`
-3. Siirrä purettu `olympos_scopedome`-kansio kokonaisuudessaan tuohon `landscapes`-kansioon.
+3. Siirrä purettu kansio kokonaisuudessaan tuohon `landscapes`-kansioon. Voit asentaa yhden,
+   useamman tai kaikki kolme — ne eivät ole toisiaan poissulkevia.
 4. Käynnistä Stellarium uudelleen jos se oli auki.
 5. Avaa näkymäasetukset (oletusnäppäin `F4`) → **Maisema**-välilehti → valitse listasta
-   "Olympos Ry ScopeDome".
+   haluamasi maisema ("Olympos Ry ScopeDome", "Olympos Ry Havaintotasanne" tai
+   "Olympos Ry Iglu").
 6. Stellarium kysyy yleensä haluatko käyttää myös maiseman mukana tullutta sijaintia — vastaa
-   kyllä, jos haluat Stellariumin näyttävän taivaan juuri havaintopaikalta katsottuna.
+   kyllä, jos haluat Stellariumin näyttävän taivaan juuri sen havaintopaikan kohdalta katsottuna.
 </Steps>
 
 ## Tekniset tiedot
 
-| Avain | Arvo | Merkitys |
-|---|---|---|
-| `type` | `spherical` | Koko pallokuvan kattava panoraama (ei vain vaakasuoraa nauhaa) |
-| `angle_rotatez` | `110` | Kuvan kiertokulma, jotta ilmansuunnat osuvat kohdalleen |
-| `maptex_top` | `90` | Kuvan yläreuna vastaa taivaan zeniittiä |
-| `latitude` / `longitude` / `altitude` | 61°23'27" N / 23°53'37" E / 179,2 m | Havaintopaikan sijainti |
-| `timezone` | `Europe/Helsinki` | Aikavyöhyke |
+| Avain | Merkitys |
+|---|---|
+| `type` | Koko pallokuvan kattava panoraama (ei vain vaakasuoraa nauhaa) — kaikilla kolmella `spherical` |
+| `angle_rotatez` | Kuvan kiertokulma, jotta ilmansuunnat osuvat kohdalleen — eri jokaisella, koska kuvaussuunta vaihteli |
+| `maptex_top` | Kuvan yläreuna vastaa taivaan zeniittiä — `90` kaikilla kolmella |
+| `latitude` / `longitude` / `altitude` | Havaintopaikan sijainti — kolme paikkaa muutaman metrin päässä toisistaan, koordinaatit siis hieman eri |
+| `timezone` | `Europe/Helsinki` kaikilla kolmella |
 
-Katso myös [Verkon yleiskuva](/docs/general/network/) ja [C11](/docs/hardware/c11/) — kupoli
-näkyy panoraamassa.
+Katso myös [Verkon yleiskuva](/docs/general/network/), [C11](/docs/hardware/c11/) ja
+[Havaintotasanne](/docs/hardware/observation-platform/).
