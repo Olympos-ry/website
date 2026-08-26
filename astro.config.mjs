@@ -105,6 +105,7 @@ export default defineConfig({
             { label: 'Verkon yleiskuva', slug: 'docs/general/network' },
             { label: 'Havaintokeskuksen pääsy ja avaimet', slug: 'docs/general/access' },
             { label: 'Varmuuskopiot', slug: 'docs/general/backups' },
+            { label: 'Stellarium-horisonttimaskit', slug: 'docs/general/stellarium-horisontit' },
           ],
         },
       ],
