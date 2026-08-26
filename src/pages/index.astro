@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import PublicLayout from '../layouts/PublicLayout.astro';
+import PostCard from '../components/PostCard.astro';
 
 const latestPosts = (await getCollection('blog'))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -67,16 +68,14 @@ const phases = [
 			<div class="post-list">
 				{
 					latestPosts.map((post) => (
-						<article class="post-card">
-							{post.data.image && <img src={post.data.image} alt={post.data.imageAlt ?? ''} />}
-							<div class="body">
-								<div class="meta">{dateFmt.format(post.data.date)}</div>
-								<h3>
-									<a href={`/blog/${post.id}/`}>{post.data.title}</a>
-								</h3>
-								<p>{post.data.excerpt}</p>
-							</div>
-						</article>
+						<PostCard
+							href={`/blog/${post.id}/`}
+							image={post.data.image}
+							imageAlt={post.data.imageAlt}
+							date={dateFmt.format(post.data.date)}
+							title={post.data.title}
+							excerpt={post.data.excerpt}
+						/>
 					))
 				}
 			</div>

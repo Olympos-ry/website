@@ -1,6 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
+
+// Paginated blog listing pages (/blog/, /blog/2/, /blog/3/, ...) shift what's on them as new
+// posts get added, so they're marked noindex (see PublicLayout.astro) and excluded from the
+// sitemap here — we want search engines to find and index the permanent article pages the
+// listings link to, not the listings themselves. Individual posts (/blog/<slug>/) still match
+// "/blog/" as a substring, so this specifically requires the rest of the path to be only
+// digits (or empty, for page 1) to avoid excluding them.
+const isBlogListingPage = (page) => /\/blog\/(\d+)?\/?$/.test(page);
 
 // TEMPORARY: GitHub Pages serves this repo at olympos-ry.github.io/website/, so every
 // root-relative link/image path in the site needs a `/website` prefix. Astro's own generated
@@ -109,6 +118,9 @@ export default defineConfig({
           ],
         },
       ],
+    }),
+    sitemap({
+      filter: (page) => !isBlogListingPage(page),
     }),
   ],
 });
