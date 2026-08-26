@@ -1,77 +1,78 @@
 ---
-title: C11 — Imaging train
-description: Exact optical/mechanical stack for the C11, including back-focus.
+title: C11 — Kuvausjuna
+description: C11:n tarkka optinen/mekaaninen kokoonpano, backfocus mukaan lukien.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Document the exact order of components from the rear cell outward. This is the single most
-common thing to get wrong when a train is rebuilt from memory — write down real measured
-numbers, not nominal ones.
+Dokumentoi komponenttien tarkka järjestys takakannesta ulospäin. Tämä on yleisin asia, joka
+menee väärin kun juna rakennetaan uudelleen muistin varassa — kirjoita muistiin oikeat mitatut
+luvut, ei nimellisiä.
 
-<Aside type="danger" title="Open issue — backfocus is currently short">
-  Current stack (below) totals **134.5mm**, but the Starizona HD Coma Corrector spec calls for
-  **146mm** — an 11.5mm shortfall. The OAG thickness is now a confirmed measurement (16.5mm, from
-  Tapio — it's a plain ZWO OAG, not the OAG-L as previously assumed), so that's no longer a
-  suspect: fixing it only moved the total by 1mm. The real 11.5mm gap is still unexplained and is
-  most likely in the M48 extension stack (79mm, unverified — see notes below) or an adapter
-  that isn't accounted for. Don't treat 134.5mm as correct until this is resolved. See
-  [service log](/docs/hardware/c11/service-log/).
+<Aside type="danger" title="Avoin ongelma — backfocus on tällä hetkellä liian lyhyt">
+  Nykyinen kokoonpano (alla) summautuu **134,5mm:iin**, mutta Starizona HD Coma Corrector
+  vaatii **146mm** — vajaus 11,5mm. OAG:n paksuus on nyt vahvistettu mittaus (16,5mm, Tapiolta —
+  kyseessä on tavallinen ZWO OAG, ei aiemmin oletettu OAG-L), joten se ei enää ole epäilty syy:
+  korjaus siirsi summaa vain 1mm. Todellinen 11,5mm:n vajaus on yhä selittämättä ja on
+  todennäköisimmin M48-jatkopalojen pinossa (79mm, vahvistamaton — katso huomiot alla) tai
+  jossain adapterissa jota ei ole otettu huomioon. Älä pidä lukua 134,5mm oikeana ennen kuin
+  tämä on ratkaistu. Katso [huoltoloki](/docs/hardware/c11/service-log/).
 </Aside>
 
-## Component stack (rear cell → camera)
+## Komponenttipino (takakansi → kamera)
 
-| # | Component | Thickness (mm) | Backfocus running total (mm) |
+| # | Komponentti | Paksuus (mm) | Backfocus, juokseva summa (mm) |
 |---|---|---|---|
 | 1 | C11 (SCTm) | 0 | 0 |
 | 2 | Starizona HD Coma Corrector (SCTf → M48f) | 0 | 0 |
-| 3 | M48 extensions (20 + 15 + 6 + ... — verify exact stack, was 80mm with old train) | 79 | 79 |
-| 4 | M48 spacer rings | 0.5 | 79.5 |
-| 5 | M48 plate | 5 | 84.5 |
-| 6 | ZWO OAG, basic model (off-axis guider) | 16.5 | 101 |
-| 7 | QHYCFW3 (filter wheel) | 17 | 118 |
-| 8 | Filter correction (Chroma) | −1 | 117 |
-| 9 | QHY268M (camera) | 17.5 | **134.5** |
+| 3 | M48-jatkopalat (20 + 15 + 6 + ... — tarkista tarkka pino, oli 80mm vanhalla junalla) | 79 | 79 |
+| 4 | M48-välirenkaat | 0,5 | 79,5 |
+| 5 | M48-levy | 5 | 84,5 |
+| 6 | ZWO OAG, perusmalli (ohjaustähtikamera) | 16,5 | 101 |
+| 7 | QHYCFW3 (suodinpyörä) | 17 | 118 |
+| 8 | Suotimen korjaus (Chroma) | −1 | 117 |
+| 9 | QHY268M (kamera) | 17,5 | **134,5** |
 
-**Total back-focus: 134.5mm (target: 146mm per Starizona HD Coma Corrector spec — currently
-11.5mm short, unresolved).**
+**Backfocus yhteensä: 134,5mm (tavoite: 146mm Starizona HD Coma Corrector -spesifikaation
+mukaan — tällä hetkellä 11,5mm liian vähän, ratkaisematta).**
 
-### Previous train (for reference — replaced, do not use)
+### Edellinen kuvausjuna (vain viitteeksi — vaihdettu, älä käytä)
 
-Used a William Optics/Astro-Physics-style **TSOAG27** off-axis guider instead of the ZWO OAG.
-That train correctly summed to 146mm:
+Käytti William Optics/Astro-Physics-tyylistä **TSOAG27**-ohjaustähtikameraa ZWO OAG:n sijaan.
+Tuo juna summautui oikein 146mm:iin:
 
-| # | Component | Thickness (mm) | Backfocus running total (mm) |
+| # | Komponentti | Paksuus (mm) | Backfocus, juokseva summa (mm) |
 |---|---|---|---|
 | 1 | C11 (SCTm) | 0 | 0 |
 | 2 | Starizona HD Coma Corrector (SCTf → M48f) | 0 | 0 |
-| 3 | M48 extensions (20 + 15 + 6 + 5) | 80 | 80 |
-| 4 | M48 spacer rings | 0.5 | 80.5 |
-| 5 | TSOAG27 (M48f → T2m) | 27 | 107.5 |
-| 6 | T2 → M48 adapter | 0 | 107.5 |
-| 7 | M48 → QHYCFW3 adapter | 5 | 112.5 |
-| 8 | QHYCFW3 (filter wheel) | 17 | 129.5 |
-| 9 | Filter correction (Chroma) | −1 | 128.5 |
-| 10 | QHY268M (camera) | 17.5 | **146** |
+| 3 | M48-jatkopalat (20 + 15 + 6 + 5) | 80 | 80 |
+| 4 | M48-välirenkaat | 0,5 | 80,5 |
+| 5 | TSOAG27 (M48f → T2m) | 27 | 107,5 |
+| 6 | T2 → M48 -adapteri | 0 | 107,5 |
+| 7 | M48 → QHYCFW3 -adapteri | 5 | 112,5 |
+| 8 | QHYCFW3 (suodinpyörä) | 17 | 129,5 |
+| 9 | Suotimen korjaus (Chroma) | −1 | 128,5 |
+| 10 | QHY268M (kamera) | 17,5 | **146** |
 
-## Notes
+## Huomiot
 
-- 2026-08 change: TSOAG27 swapped for a plain **ZWO OAG** (not the OAG-L — corrected 2026-08-26
-  per Tapio, who also confirmed its thickness as 16.5mm). M48 extensions were also reduced from
-  80mm to 79mm as part of the same change (reason not yet recorded — check whether this was
-  intentional or a rounding/measurement artifact).
-- **TODO:** the OAG thickness is now confirmed, but the stack still comes up 11.5mm short of the
-  146mm target. Re-check the M48 extension stack (79mm total is not itemized/verified against the
-  old train's known 34+20+15+6+5=80mm breakdown — a ring may have been dropped or miscounted when
-  it changed) and confirm there isn't an adapter between the OAG and the filter wheel that isn't
-  listed here.
-- _TODO — anything non-obvious about assembly order, tightening torque, orientation keys, etc._
+- 8/2026 muutos: TSOAG27 vaihdettiin tavalliseen **ZWO OAG:iin** (ei OAG-L — korjattu 26.8.2026
+  Tapion mukaan, joka myös vahvisti sen paksuudeksi 16,5mm). M48-jatkopalat pienenivät samalla
+  80mm:stä 79mm:iin (syytä ei vielä kirjattu — tarkista oliko tämä tarkoituksellista vai
+  pyöristys-/mittausvirhe).
+- **TODO:** OAG:n paksuus on nyt vahvistettu, mutta pino jää yhä 11,5mm vajaaksi 146mm:n
+  tavoitteesta. Tarkista uudelleen M48-jatkopalojen pino (79mm yhteensä ei ole eritelty/
+  vahvistettu vanhan junan tunnettua 34+20+15+6+5=80mm-erittelyä vasten — rengas on voitu
+  pudottaa tai laskea väärin muutoksen yhteydessä) ja varmista, ettei OAG:n ja suodinpyörän
+  välissä ole adapteria jota ei ole listattu tässä.
+- _TODO — mikä tahansa ei-ilmeinen asia kokoamisjärjestyksestä, kiristysmomenteista,
+  suuntausavaimista jne._
 
-## Cabling
+## Kaapelointi
 
-| Port on control PC | Device |
+| Portti ohjaus-PC:llä | Laite |
 |---|---|
 | USB _TODO_ | _TODO_ |
 | USB _TODO_ | _TODO_ |
 
-{/* USB port assignments on Linux control boxes tend to drift after a reboot — note anything pinned by udev rules here. */}
+{/* USB-porttien järjestys Linux-ohjauskoneilla saattaa muuttua uudelleenkäynnistyksen jälkeen — kirjaa tähän jos jokin on kiinnitetty udev-säännöillä. */}

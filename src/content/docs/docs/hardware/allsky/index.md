@@ -1,43 +1,42 @@
 ---
-title: Allsky camera — Overview
-description: Spec sheet and software for the observatory's all-sky camera.
+title: Allsky-kamera — Yleiskatsaus
+description: Havaintokeskuksen allsky-kameran tekniset tiedot ja ohjelmisto.
 ---
 
-## Spec sheet
+## Tekniset tiedot
 
-| Item | Value |
+| Osa | Arvo |
 |---|---|
-| Compute | Raspberry Pi 5 |
-| Sensor | Sony IMX477, IR-cut filter removed |
-| Software | [indi-allsky](https://github.com/aaronwmorris/indi-allsky) |
-| Location | Roof of the service building, near the WiFi antennas |
-| Public output | [olymposry.com/allsky](https://www.olymposry.com/allsky/) |
+| Laskenta | Raspberry Pi 5 |
+| Anturi | Sony IMX477, IR-suodin poistettu |
+| Ohjelmisto | [indi-allsky](https://github.com/aaronwmorris/indi-allsky) |
+| Sijainti | Huoltorakennuksen katolla, WiFi-antennien lähellä |
+| Julkinen tuloste | [olymposry.com/allsky](https://www.olymposry.com/allsky/) |
 
-## Status
+## Tila
 
-Operational — capturing continuously and publishing to the public site.
+Toiminnassa — kuvaa jatkuvasti ja julkaisee julkiselle sivustolle.
 
-![Latest star trail from the allsky camera](https://www.olymposry.com/allsky/latest_startrail.jpg)
+![Uusin tähtiratakuva allsky-kameralta](https://www.olymposry.com/allsky/latest_startrail.jpg)
 
-*Live image, hotlinked from [olymposry.com/allsky](https://www.olymposry.com/allsky/) — always
-current, no local copy to keep in sync.*
+*Reaaliaikainen kuva, haettu suoraan osoitteesta [olymposry.com/allsky](https://www.olymposry.com/allsky/)
+— aina ajantasainen, ei paikallista kopiota pidettäväksi synkronissa.*
 
-## Software
+## Ohjelmisto
 
-Runs [indi-allsky](https://github.com/aaronwmorris/indi-allsky) on the Pi 5. The IR-cut filter
-has been physically removed from the IMX477 module, which affects color balance/calibration
-settings in indi-allsky — worth noting if anyone re-images the SD card or sets up a second unit
-and wonders why colors look off compared to a stock module.
+Käyttää [indi-allskyä](https://github.com/aaronwmorris/indi-allsky) Pi 5:llä. IR-suodin on
+fyysisesti poistettu IMX477-moduulista, mikä vaikuttaa indi-allskyn väritasapaino-/
+kalibrointiasetuksiin — hyvä tietää jos joku uudelleenasentaa SD-kortin tai rakentaa toisen
+yksikön ja ihmettelee miksi värit näyttävät erilaisilta kuin vakiomoduulissa.
 
-_TODO — indi-allsky config file location, upload mechanism to the public site (cron? built-in
-FTP/S3 upload in indi-allsky?), and any custom day/night threshold or exposure settings tuned
-for this location._
+_TODO — indi-allskyn konfiguraatiotiedoston sijainti, latausmekanismi julkiselle sivustolle
+(cron? indi-allskyn sisäänrakennettu FTP/S3-lataus?), sekä mahdolliset räätälöidyt
+päivä/yö-kynnysarvot tai valotusasetukset tälle sijainnille._
 
-## Known quirks
+## Tunnetut kummallisuudet
 
-- Because the IR-cut filter has been removed, the day/night mode transition in indi-allsky
-  produces a handful of strange-looking frames during the switchover (exposure/color balance
-  briefly out of whack). Needs further tuning of the day/night transition settings to smooth
-  this out — not yet resolved.
+- Koska IR-suodin on poistettu, päivä/yö-tilan vaihto indi-allskyssä tuottaa muutaman
+  oudonnäköisen kuvan siirtymän aikana (valotus/väritasapaino hetkellisesti sekaisin). Vaatii
+  lisää säätöä päivä/yö-siirtymän asetuksiin tasoittaakseen tämän — ei vielä ratkaistu.
 
-See also: [service log](/docs/hardware/allsky/service-log/).
+Katso myös: [huoltoloki](/docs/hardware/allsky/service-log/).

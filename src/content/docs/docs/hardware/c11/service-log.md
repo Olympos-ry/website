@@ -1,56 +1,57 @@
 ---
-title: C11 — Service log
-description: Chronological maintenance history and open TODOs for the C11.
+title: C11 — Huoltoloki
+description: C11:n huoltohistoria ja avoimet tehtävät aikajärjestyksessä.
 ---
 
-Add a new entry at the **top** of the log whenever you touch the hardware or its config in any
-lasting way. Keep entries short — a sentence or two. Use `git blame` if you need to know more
-than what's written.
+Lisää uusi merkintä lokin **yläreunaan** aina kun kosket laitteistoon tai sen asetuksiin
+pysyvästi. Pidä merkinnät lyhyinä — lause tai pari. Käytä `git blame`-komentoa jos tarvitset
+enemmän tietoa kuin mitä on kirjoitettu.
 
-## Open items
+## Avoimet tehtävät
 
-- [ ] **Backfocus is 11.5mm short.** Current train (with the ZWO OAG, confirmed 16.5mm) sums to
-      134.5mm; Starizona HD Coma Corrector wants 146mm. The OAG thickness is no longer a
-      suspect — re-check the M48 extension stack (79mm, not itemized) and look for an
-      unaccounted-for adapter, then update
-      [imaging-train.md](/docs/hardware/c11/imaging-train/).
-- [ ] Confirm whether the M48 extensions were intentionally changed from 80mm to 79mm when the
-      OAG was swapped, or if that's a measurement artifact.
-- [ ] Build a thread map for the imaging train and mount hardware — mix of metric and imperial
-      fasteners/adapters with nothing documented on which is which (see
-      [overview](/docs/hardware/c11/)).
+- [ ] **Backfocus on 11,5mm liian lyhyt.** Nykyinen kuvausjuna (ZWO OAG, vahvistettu 16,5mm)
+      summautuu 134,5mm:iin; Starizona HD Coma Corrector vaatii 146mm. OAG:n paksuus ei ole
+      enää epäilty syy — tarkista uudelleen M48-jatkopalojen pino (79mm, ei eritelty) ja etsi
+      huomioimatonta adapteria, päivitä sitten
+      [kuvausjuna](/docs/hardware/c11/imaging-train/).
+- [ ] Vahvista, muutettiinko M48-jatkopalat tarkoituksella 80mm:stä 79mm:iin OAG:n vaihdon
+      yhteydessä, vai onko kyse mittausvirheestä.
+- [ ] Tee kierrekartta kuvausjunalle ja jalustan kiinnityksille — sekaisin metrisiä ja
+      tuumakierteitä, eikä mitään dokumentaatiota siitä kumpaa mikäkin on (katso
+      [yleiskatsaus](/docs/hardware/c11/)).
 
-## Log
+## Loki
 
-### 2026-08-26 — TSW (backfill)
+### 26.8.2026 — TSW (jälkikäteen täydennetty)
 
-Backfilled housing and software details from the club's public news archive: ScopeDome 2M
-housing (donated, moved on-site 2025-07-27, first light 2025-09-24), N.I.N.A. as capture
-software, and the dome meridian-flip/declination-axis-length calibration note. See
-[overview](/docs/hardware/c11/) and [software](/docs/hardware/c11/software/).
+Täydennettiin kupoli- ja ohjelmistotiedot yhdistyksen julkisesta uutisarkistosta: ScopeDome 2M
+-kupoli (lahjoitettu, siirretty paikalle 27.7.2025, ensivalo 24.9.2025), N.I.N.A. kuvausohjelmana,
+sekä kupolin meridiaaniflipin/deklinaatioakselin pituuden kalibrointihuomio. Katso
+[yleiskatsaus](/docs/hardware/c11/) ja [ohjelmistot](/docs/hardware/c11/software/).
 
 <!--
-Template for a new entry — copy this block, fill it in, put it above the previous entry:
+Malli uudelle merkinnälle — kopioi tämä lohko, täytä se, laita edellisen merkinnän yläpuolelle:
 
-### YYYY-MM-DD — Initials
-What you did / observed. Include measurements if relevant (e.g. "backlash was 400 steps, now 120").
+### VVVV-KK-PP — Nimikirjaimet
+Mitä teit / havaitsit. Sisällytä mittaukset jos oleellista (esim. "välys oli 400 askelta, nyt 120").
 -->
 
-### 2026-08-26 — TSW
+### 26.8.2026 — TSW
 
-Corrected the OAG entry per Tapio: it's a plain ZWO OAG (not an OAG-L), thickness confirmed
-16.5mm. Also confirmed camera (QHY268M) and filter wheel (QHYCFW3) on the
-[C11 spec sheet](/docs/hardware/c11/). Recalculated backfocus with the correct OAG thickness:
-134.5mm — only 1mm different from the earlier (wrong) figure, so the OAG was never the real
-explanation for the shortfall. Still 11.5mm short of the 146mm target; see open items above.
+Korjattiin OAG-merkintä Tapion mukaan: kyseessä on tavallinen ZWO OAG (ei OAG-L), paksuus
+vahvistettu 16,5mm. Vahvistettiin myös kamera (QHY268M) ja suodinpyörä (QHYCFW3)
+[C11:n tiedoissa](/docs/hardware/c11/). Laskettiin backfocus uudelleen oikealla OAG-paksuudella:
+134,5mm — vain 1mm erilainen kuin aiempi (väärä) luku, joten OAG ei koskaan ollut todellinen
+selitys vajaukselle. Yhä 11,5mm vajaa 146mm:n tavoitteesta; katso avoimet tehtävät yllä.
 
-### 2026-08-25 — TSW
+### 25.8.2026 — TSW
 
-Swapped the TSOAG27 off-axis guider for a ZWO OAG. M48 extensions also changed from 80mm to
-79mm in the same session. Recalculated backfocus totals 134.5mm (see 2026-08-26 entry above —
-the OAG thickness used in this entry's original calculation was wrong), but the corrector spec
-calls for 146mm. Not yet resolved; see open items above. Old TSOAG27 train (which correctly
-summed to 146mm) kept in [imaging-train.md](/docs/hardware/c11/imaging-train/) for reference.
+Vaihdettiin TSOAG27-ohjaustähtikamera ZWO OAG:iin. M48-jatkopalat muuttuivat samalla 80mm:stä
+79mm:iin. Laskettiin backfocus uudelleen, summa 134,5mm (katso 26.8.2026 merkintä yllä — tämän
+merkinnän alkuperäisessä laskussa käytetty OAG-paksuus oli väärä), mutta korjaimen
+spesifikaatio vaatii 146mm. Ei vielä ratkaistu; katso avoimet tehtävät yllä. Vanha TSOAG27-juna
+(joka summautui oikein 146mm:iin) säilytetty [kuvausjunassa](/docs/hardware/c11/imaging-train/)
+viitteeksi.
 
-Page created as part of setting up the docs site. Older service history predating this site
-still needs to be backfilled from memory / old notes.
+Sivu luotu osana dokumentaatiosivuston perustamista. Tätä sivustoa edeltävä vanhempi
+huoltohistoria pitää vielä täydentää muistin/vanhojen muistiinpanojen perusteella.

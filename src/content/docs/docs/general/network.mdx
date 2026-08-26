@@ -1,42 +1,43 @@
 ---
-title: Network overview
-description: Observatory network layout, hostnames and remote access.
+title: Verkon yleiskuva
+description: Havaintokeskuksen verkon rakenne, konenimet ja etäkäyttö.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="caution">
-  This page is why the whole site is currently kept private. If this site ever gets split into
-  public + members-only sections, **this page moves to members-only**, not public.
+  Tämä sivu on sisällöltään sitä alkuperäistä syytä, miksi tämä osio suunniteltiin vain
+  jäsenille — se julkaistaan nyt kuitenkin osana koko sivustoa, koska sisältö ei sisällä oikeita
+  salaisuuksia (katso [AGENTS.md](https://github.com/Olympos-ry/website/blob/main/AGENTS.md)
+  repossa). Jos jäsenille rajattu osio otetaan joskus takaisin käyttöön, tämä sivu kuuluu sinne.
 </Aside>
 
-## Layout
+## Rakenne
 
-Internet uplink is **4G-based**, not fixed broadband (per the club's public news archive,
-connectivity was significantly improved 2026-03-29). Worth keeping in mind for anything
-bandwidth-sensitive.
+Internet-yhteys on **4G-pohjainen**, ei kiinteä laajakaista (yhdistyksen julkisen
+uutisarkiston mukaan yhteyttä parannettiin merkittävästi 29.3.2026). Hyvä pitää mielessä
+kaikessa kaistanleveydelle herkässä.
 
-_TODO — rough diagram or description: 4G uplink → router → VLANs/segments → control PC(s) →
-mount/camera/dome network. Doesn't need to be exhaustive, just enough for a member to reason
-about what's reachable from where._
+_TODO — karkea kaavio tai kuvaus: 4G-yhteys → reititin → VLANit/segmentit → ohjaus-PC(t) →
+jalusta-/kamera-/kupoliverkko. Ei tarvitse olla tyhjentävä, riittää että jäsen pystyy
+päättelemään mikä on tavoitettavissa mistäkin._
 
-## Hostnames / addresses
+## Konenimet / osoitteet
 
-| Host | Role | Address |
+| Kone | Rooli | Osoite |
 |---|---|---|
-| _TODO_ | Control PC (C11) | _TODO_ |
-| _TODO_ | Router | _TODO_ |
+| _TODO_ | Ohjaus-PC (C11) | _TODO_ |
+| _TODO_ | Reititin | _TODO_ |
 
-## Remote access
+## Etäkäyttö
 
-All remote access to the internal network goes through **Tailscale** — this includes access to
-Home Assistant (see [Home Assistant](/docs/hardware/home-assistant/)) and anything else on the
-internal network. No other remote access path (port-forwarded RDP, etc.) should be set up.
+Kaikki etäkäyttö sisäverkkoon tapahtuu **Tailscalen** kautta — tämä koskee myös Home Assistantia
+(katso [Home Assistant](/docs/hardware/home-assistant/)) ja kaikkea muuta sisäverkossa. Muuta
+etäkäyttöreittiä (porttiohjattu RDP tms.) ei tule pystyttää.
 
-_TODO — how to request a Tailscale invite/access, and which devices/services are on the
-tailnet._
+_TODO — miten pyytää Tailscale-kutsu/pääsy, ja mitkä laitteet/palvelut ovat tailnetissä._
 
-## Recovery
+## Palautuminen
 
-If the control PC dies, see [Backups](/docs/general/backups/) for where configs are stored and how
-to restore.
+Jos ohjaus-PC hajoaa, katso [Varmuuskopiot](/docs/general/backups/) mistä konfiguraatiot
+löytyvät ja miten palauttaa ne.

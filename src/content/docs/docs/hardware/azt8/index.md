@@ -1,40 +1,41 @@
 ---
-title: AZT-8 — Overview
-description: Spec sheet for the 700mm AZT-8, currently being brought back into service.
+title: AZT-8 — Yleiskatsaus
+description: 700mm AZT-8:n tekniset tiedot — laite palautetaan parhaillaan käyttöön.
 ---
 
-## Spec sheet
+## Tekniset tiedot
 
-| Item | Value |
+| Osa | Arvo |
 |---|---|
-| Type | AZT-8 Cassegrain, Soviet-made |
-| Aperture | 700 mm |
-| Focal length | _TODO_ mm |
-| Mount | Undecided — see plan below |
-| Status | Dome under construction; telescope configuration not yet finalized |
+| Tyyppi | AZT-8 Cassegrain, Neuvostoliitossa valmistettu |
+| Aukko | 700 mm |
+| Polttoväli | _TODO_ mm |
+| Jalusta | Ei päätetty — katso suunnitelma alla |
+| Tila | Kupoli rakenteilla; kaukoputken kokoonpano ei vielä lyöty lukkoon |
 
-## Housing — large dome
+## Kupoli — suuri tähtitorni
 
-Reportedly Finland's largest amateur-use telescope dome. Under construction as of 2026:
-exterior/interior surfaces (painting, flooring), the rotation mechanism, and the shutter
-mechanism are being finished. No optics are installed in the dome yet.
+Kerrotaan olevan Suomen suurin harrastuskäyttöön tarkoitettu tähtitorni. Rakenteilla vuonna
+2026: ulko-/sisäpintoja (maalaus, lattiat), pyöritysmekanismia ja luukkumekanismia
+viimeistellään. Optiikkaa ei ole vielä asennettu kupoliin.
 
-![AZT-8 dome (background, under construction) next to the finished ScopeDome, seen from the observation platform](/images/blog/20250906_havaintotasanne_valmis.jpg)
+![AZT-8:n kupoli (taustalla, rakenteilla) valmiin ScopeDomen vieressä, kuvattu havaintotasanteelta](/images/blog/20250906_havaintotasanne_valmis.jpg)
 
-*Placeholder photo — from the 2025-09-06 construction update. Replace with a current photo once
-available.*
+*Väliaikainen kuva — 6.9.2025 rakennuspäivityksestä. Vaihdetaan ajantasaiseen kuvaan kun
+sellainen on saatavilla.*
 
-## Status / plan
+## Tila / suunnitelma
 
-The final telescope configuration is still an open decision — the club's own Krimi-sourced
-AZT-8 unit may end up contributing only its optics/mirror, with the tube and mount either
-refurbished from the original, purchased new, or custom-built (a modern skeleton-tube design has
-been discussed). A 2025-11-01 grant application to the Finnish Cultural Foundation
-(Kulttuurirahasto) targets getting AZT-8 operational within roughly two years of that
-application (~2027), funding either an original-mount refurb or a new mount + modern tube.
-Per the project's own phase plan, full remote-controlled operation is targeted for 2028.
+Kaukoputken lopullinen kokoonpano on vielä avoin päätös — yhdistyksen oma, Krimiltä peräisin
+oleva AZT-8-yksilö saattaa lopulta tuoda mukaan vain optiikkansa/peilinsä, jolloin putki ja
+jalusta joko kunnostetaan alkuperäisestä, hankitaan uutena tai rakennetaan itse (modernia
+luurankorakenteista putkea on ehdotettu). 1.11.2025 jätetty apurahahakemus Suomen
+Kulttuurirahastolle tähtää AZT-8:n saattamiseen käyttökuntoon noin kahdessa vuodessa
+hakemuksesta (~2027), rahoittaen joko alkuperäisen jalustan kunnostuksen tai uuden jalustan +
+modernin putken. Projektin oman vaihesuunnitelman mukaan täysi etäohjattava käyttö on
+tavoitteena vuonna 2028.
 
-Once this instrument has an imaging train and control software, duplicate the C11 page
-structure here: `imaging-train.md`, `software.md`, `operations.md`.
+Kun tällä laitteella on kuvausjuna ja ohjausohjelmisto, monista C11:n sivurakenne tänne:
+`imaging-train.md`, `software.md`, `operations.md`.
 
-See [service log](/docs/hardware/azt8/service-log/) for maintenance history.
+Katso [huoltoloki](/docs/hardware/azt8/service-log/) huoltohistoriaa varten.

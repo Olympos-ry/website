@@ -54,12 +54,21 @@ imaging trains, software configs, and per-instrument service history.
   navigable.
 - Keep prose technical and terse — the audience is club members who are themselves technical.
   Don't add beginner explanations of what an OAG or backfocus is.
-- **The `/docs` section (`src/content/docs/docs/**`) is English only.** Even if the user
-  describes something in Finnish (site notes, part names, quotes from a member), write the docs
-  page in English — don't mix languages within a page or leave Finnish terms in (e.g.
-  "huoltorakennus" → "service building"). This does NOT apply to the public blog
-  (`src/content/blog/**`) or homepage, which are intentionally in Finnish since that's the
-  club's real public-facing language.
+- **The whole site, `/docs` included, is Finnish only** (changed 2026-08-26 after member
+  feedback — "tehdään tämä suomeksi" — `/docs` was English-only before that). Write new docs
+  content in Finnish; don't mix languages within a page. **Never translate product/brand names
+  or model numbers** — Celestron, C11, XLT, ScopeDome, N.I.N.A., QHY268M, QHYCFW3, ZWO OAG,
+  Paramount MyT, Starizona HD Coma Corrector, TSOAG27, AZT-8, Home Assistant, WeatherXM, Meade
+  LXD-75, Coronado PST, Tailscale, GitHub, indi-allsky, Raspberry Pi, IMX477, M48/T2 (thread
+  standards), etc. all stay as-is inside Finnish sentences. This matches the public blog
+  (`src/content/blog/**`) and homepage, which were already Finnish since that's the club's real
+  public-facing language — the whole site is now consistently one language.
+- Starlight's own UI chrome (search placeholder, "on this page", etc.) doesn't have an official
+  Finnish translation built in (`locales.root.lang: 'fi'` in `astro.config.mjs` sets the content
+  language correctly, but some chrome strings may fall back to English or a raw key). That's a
+  cosmetic gap in Starlight itself, not a mistake in the docs content — don't try to patch
+  individual instances; if it's worth fixing, it's a proper `src/content/i18n/fi.json`
+  Starlight translation file, not per-page hacks.
 
 ## Working with this codebase
 

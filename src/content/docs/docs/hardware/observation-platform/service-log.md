@@ -1,16 +1,16 @@
 ---
-title: Observation platform — Service log
-description: Chronological maintenance history and open TODOs for the shared platform equipment.
+title: Havaintotasanne — Huoltoloki
+description: Havaintotasanteen yhteiskäyttöisen kaluston huoltohistoria ja avoimet tehtävät.
 ---
 
-## Open items
+## Avoimet tehtävät
 
 - [ ] _TODO_
 
-## Log
+## Loki
 
-### 2026-08-26 — TSW (backfill)
+### 26.8.2026 — TSW (jälkikäteen täydennetty)
 
-Page created from the club's public news archive: Meade LXD-75 ME5 mount installed 2026-05-05,
-Coronado PST solar telescope acquired 2026-06-03. Install/setup history predating this page
-still needs to be backfilled.
+Sivu luotu yhdistyksen julkisesta uutisarkistosta: Meade LXD-75 ME5 -jalusta asennettu
+5.5.2026, Coronado PST -aurinkoteleskooppi hankittu 3.6.2026. Asennushistoria ennen tätä sivua
+pitää vielä täydentää.

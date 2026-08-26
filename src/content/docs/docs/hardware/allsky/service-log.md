@@ -1,21 +1,21 @@
 ---
-title: Allsky camera — Service log
-description: Chronological maintenance history and open TODOs for the all-sky camera.
+title: Allsky-kamera — Huoltoloki
+description: Allsky-kameran huoltohistoria ja avoimet tehtävät aikajärjestyksessä.
 ---
 
-## Open items
+## Avoimet tehtävät
 
-- [ ] Tune the day/night transition settings in indi-allsky to smooth out the strange-looking
-      frames caused by the removed IR-cut filter (see [overview](/docs/hardware/allsky/)).
-- [ ] Document indi-allsky config location and upload mechanism to olymposry.com/allsky (see
-      [overview](/docs/hardware/allsky/)).
+- [ ] Säädä päivä/yö-siirtymän asetuksia indi-allskyssä tasoittaakseen IR-suotimen poiston
+      aiheuttamat oudonnäköiset kuvat (katso [yleiskatsaus](/docs/hardware/allsky/)).
+- [ ] Dokumentoi indi-allskyn konfiguraation sijainti ja latausmekanismi
+      olymposry.com/allsky-sivulle (katso [yleiskatsaus](/docs/hardware/allsky/)).
 - [ ] _TODO_
 
-## Log
+## Loki
 
-### 2026-08-26 — TSW
+### 26.8.2026 — TSW
 
-Page created: Raspberry Pi 5 + IMX477 (IR filter removed) running indi-allsky, mounted on the
-service building roof near the WiFi antennas, publishing to
-[olymposry.com/allsky](https://www.olymposry.com/allsky/). Install/setup history predating this
-page still needs to be backfilled.
+Sivu luotu: Raspberry Pi 5 + IMX477 (IR-suodin poistettu), käyttää indi-allskyä, asennettu
+huoltorakennuksen katolle WiFi-antennien lähelle, julkaisee osoitteeseen
+[olymposry.com/allsky](https://www.olymposry.com/allsky/). Asennushistoria ennen tätä sivua
+pitää vielä täydentää.
