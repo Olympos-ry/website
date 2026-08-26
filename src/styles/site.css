@@ -220,12 +220,7 @@ h3 {
 	position: relative;
 	background-image: linear-gradient(180deg, hsla(220, 30%, 4%, 0.35), hsla(220, 30%, 4%, 0.85)),
 		linear-gradient(100deg, hsla(220, 30%, 4%, 0.9) 0%, hsla(220, 30%, 4%, 0.55) 45%, hsla(220, 30%, 4%, 0.1) 75%),
-		/*
-		 * TEMPORARY local-only reference crop — hero-reference-DO-NOT-COMMIT.jpg is gitignored
-		 * (watermarked Getty comp, not licensed) and only exists on this machine. Swap back to
-		 * hero-placeholder.svg, or to the real photo once shot, before this is ever committed.
-		 */
-		url('/images/site/hero-reference-DO-NOT-COMMIT.jpg');
+		url('/images/site/hero-placeholder.svg');
 	background-size: cover;
 	background-position: right bottom;
 	border-bottom: 1px solid var(--border);
